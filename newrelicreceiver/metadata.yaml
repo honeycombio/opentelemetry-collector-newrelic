@@ -4,7 +4,8 @@ github_project: honeycombio/opentelemetry-collector-newrelic
 
 description: |
   The New Relic receiver accepts data from New Relic APM language agents by acting as the New Relic
-  collector those agents report to, and converts it to OpenTelemetry.
+  collector those agents report to, and as the Infinite Tracing trace observer they stream spans to,
+  and converts it to OpenTelemetry.
 
 status:
   class: receiver

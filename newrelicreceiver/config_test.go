@@ -33,6 +33,15 @@ func TestLoadConfig(t *testing.T) {
 	upstream.Endpoint = "https://collector.eu01.nr-data.net"
 	passthrough.Upstream = configoptional.Some(upstream)
 
+	observer := createDefaultConfig().(*Config)
+	observerServer := defaultObserverConfig()
+	observerServer.NetAddr.Endpoint = "0.0.0.0:4443"
+	observerServer.MaxRecvMsgSizeMiB = 8
+	observer.Observer = configoptional.Some(observerServer)
+
+	observerDefaults := createDefaultConfig().(*Config)
+	observerDefaults.Observer = configoptional.Some(defaultObserverConfig())
+
 	tests := []struct {
 		id       component.ID
 		expected component.Config
@@ -40,6 +49,8 @@ func TestLoadConfig(t *testing.T) {
 		{id: component.NewID(metadata.Type), expected: createDefaultConfig()},
 		{id: component.NewIDWithName(metadata.Type, "custom"), expected: custom},
 		{id: component.NewIDWithName(metadata.Type, "passthrough"), expected: passthrough},
+		{id: component.NewIDWithName(metadata.Type, "observer"), expected: observer},
+		{id: component.NewIDWithName(metadata.Type, "observer-defaults"), expected: observerDefaults},
 	}
 	for _, tt := range tests {
 		t.Run(tt.id.String(), func(t *testing.T) {

@@ -8,6 +8,7 @@ import (
 	"time"
 
 	"go.opentelemetry.io/collector/component"
+	"go.opentelemetry.io/collector/config/configgrpc"
 	"go.opentelemetry.io/collector/config/confighttp"
 	"go.opentelemetry.io/collector/config/configoptional"
 	"go.opentelemetry.io/collector/consumer"
@@ -17,7 +18,10 @@ import (
 	"github.com/honeycombio/opentelemetry-collector-newrelic/newrelicreceiver/internal/sharedcomponent"
 )
 
-const defaultEndpoint = "localhost:8443"
+const (
+	defaultEndpoint         = "localhost:8443"
+	defaultObserverEndpoint = "localhost:4443"
+)
 
 // NewFactory creates a factory for the New Relic receiver.
 func NewFactory() receiver.Factory {
@@ -34,6 +38,7 @@ func createDefaultConfig() component.Config {
 	serverConfig.NetAddr.Endpoint = defaultEndpoint
 	return &Config{
 		ServerConfig: serverConfig,
+		Observer:     configoptional.Default(defaultObserverConfig()),
 		// Agents send trace context headers only when the connect reply has account IDs. Any
 		// value works while every service reports to this receiver.
 		AccountID:            "1",
@@ -43,6 +48,12 @@ func createDefaultConfig() component.Config {
 		SamplingTarget: 10,
 		Upstream:       configoptional.Default(defaultUpstreamConfig()),
 	}
+}
+
+func defaultObserverConfig() configgrpc.ServerConfig {
+	cfg := configgrpc.NewDefaultServerConfig()
+	cfg.NetAddr.Endpoint = defaultObserverEndpoint
+	return cfg
 }
 
 func defaultUpstreamConfig() confighttp.ClientConfig {

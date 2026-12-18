@@ -34,6 +34,17 @@ type runInfo struct {
 	PID          int    `json:"p,omitempty"`
 	// NewRelicRunID is New Relic's run ID for the agent when the receiver forwards to New Relic.
 	NewRelicRunID string `json:"n,omitempty"`
+
+	// The rest is set only when the receiver forwards to New Relic. The trace observer stream
+	// carries no HTTP request, so what the receiver needs to send the agent's streamed spans to
+	// New Relic as the agent would travels in the run ID too: the span harvest settings from
+	// New Relic's connect reply, and the headers of the agent's connect call.
+	SpanHarvestLimit   int    `json:"hl,omitempty"`
+	SpanReportPeriodMs int    `json:"hp,omitempty"`
+	UserAgent          string `json:"ua,omitempty"`
+	ContentType        string `json:"ct,omitempty"`
+	AcceptEncoding     string `json:"ae,omitempty"`
+	ContentEncoding    string `json:"ce,omitempty"`
 }
 
 func newRunInfo(req connectRequest) runInfo {

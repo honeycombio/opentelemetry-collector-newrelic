@@ -36,6 +36,8 @@ type newRelicReceiver struct {
 	shutdownWG  sync.WaitGroup
 	// forwarder is set when the receiver relays agent calls to New Relic.
 	forwarder *forwarder
+	// observer is set when the receiver serves the trace observer protocol.
+	observer *traceObserver
 }
 
 func newReceiver(cfg *Config, set receiver.Settings) (*newRelicReceiver, error) {
@@ -89,10 +91,23 @@ func (r *newRelicReceiver) Start(ctx context.Context, host component.Host) error
 			componentstatus.ReportStatus(host, componentstatus.NewFatalErrorEvent(err))
 		}
 	})
+	if r.cfg.Observer.HasValue() {
+		observer, err := newTraceObserver(r)
+		if err == nil {
+			err = observer.start(ctx, host)
+		}
+		if err != nil {
+			return errors.Join(err, r.Shutdown(ctx))
+		}
+		r.observer = observer
+	}
 	return nil
 }
 
 func (r *newRelicReceiver) Shutdown(ctx context.Context) error {
+	if r.observer != nil {
+		r.observer.shutdown(ctx)
+	}
 	var err error
 	if r.server != nil {
 		err = r.server.Shutdown(ctx)

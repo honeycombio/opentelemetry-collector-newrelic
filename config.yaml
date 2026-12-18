@@ -1,10 +1,16 @@
-# Development config: the receiver in standalone mode on localhost:8443, printing what it converts.
+# Development config: the receiver in standalone mode on localhost:8443, with the trace observer on
+# localhost:4443, printing what it converts.
 receivers:
   newrelic:
     endpoint: localhost:8443
     tls:
       cert_file: ${env:NR_TLS_CERT}
       key_file: ${env:NR_TLS_KEY}
+    observer:
+      endpoint: localhost:4443
+      tls:
+        cert_file: ${env:NR_TLS_CERT}
+        key_file: ${env:NR_TLS_KEY}
 
 exporters:
   debug:

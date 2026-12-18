@@ -9,3 +9,9 @@ newrelic/custom:
 newrelic/passthrough:
   upstream:
     endpoint: https://collector.eu01.nr-data.net
+newrelic/observer:
+  observer:
+    endpoint: 0.0.0.0:4443
+    max_recv_msg_size_mib: 8
+newrelic/observer-defaults:
+  observer: {}

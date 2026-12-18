@@ -1,0 +1,527 @@
+[
+ {
+  "agentAttributes": {
+   "error.class": {
+    "stringValue": "RuntimeException"
+   },
+   "error.message": {
+    "stringValue": "Uncaught exception 'RuntimeException' with message 'boom' in /srv/app/index.php:29"
+   },
+   "http.statusCode": {
+    "intValue": "200"
+   },
+   "httpResponseCode": {
+    "stringValue": "200"
+   },
+   "request.headers.accept": {
+    "stringValue": "*/*"
+   },
+   "request.headers.host": {
+    "stringValue": "127.0.0.1:5003"
+   },
+   "request.method": {
+    "stringValue": "GET"
+   },
+   "request.uri": {
+    "stringValue": "/boom"
+   },
+   "response.headers.contentType": {
+    "stringValue": "text/html"
+   },
+   "response.statusCode": {
+    "intValue": "200"
+   }
+  },
+  "intrinsics": {
+   "category": {
+    "stringValue": "generic"
+   },
+   "duration": {
+    "doubleValue": 0.000396
+   },
+   "guid": {
+    "stringValue": "d744d0289a695768"
+   },
+   "name": {
+    "stringValue": "WebTransaction/Uri/index.php"
+   },
+   "nr.entryPoint": {
+    "boolValue": true
+   },
+   "priority": {
+    "doubleValue": 1.3146831216916723
+   },
+   "sampled": {
+    "boolValue": true
+   },
+   "timestamp": {
+    "intValue": "1797591301207"
+   },
+   "traceId": {
+    "stringValue": "173bf38c08872fa4"
+   },
+   "transaction.name": {
+    "stringValue": "WebTransaction/Uri/index.php"
+   },
+   "transactionId": {
+    "stringValue": "173bf38c08872fa4"
+   },
+   "type": {
+    "stringValue": "Span"
+   }
+  },
+  "traceId": "173bf38c08872fa4"
+ },
+ {
+  "agentAttributes": {
+   "db.statement": {
+    "stringValue": "create table t (id integer, name text)"
+   },
+   "peer.address": {
+    "stringValue": "unknown:unknown"
+   }
+  },
+  "intrinsics": {
+   "category": {
+    "stringValue": "datastore"
+   },
+   "component": {
+    "stringValue": "SQLite"
+   },
+   "duration": {
+    "doubleValue": 0.000255
+   },
+   "guid": {
+    "stringValue": "c7894801897a4a12"
+   },
+   "name": {
+    "stringValue": "Datastore/statement/SQLite/t/create"
+   },
+   "parentId": {
+    "stringValue": "b57e8b72fd4914d2"
+   },
+   "priority": {
+    "doubleValue": 1.2877604788816974
+   },
+   "sampled": {
+    "boolValue": true
+   },
+   "span.kind": {
+    "stringValue": "client"
+   },
+   "timestamp": {
+    "intValue": "1797591301166"
+   },
+   "traceId": {
+    "stringValue": "5b947d811f7e2799"
+   },
+   "transactionId": {
+    "stringValue": "5b947d811f7e2799"
+   },
+   "type": {
+    "stringValue": "Span"
+   }
+  },
+  "traceId": "5b947d811f7e2799"
+ },
+ {
+  "agentAttributes": {
+   "db.statement": {
+    "stringValue": "select * from t where id = ?"
+   },
+   "peer.address": {
+    "stringValue": "unknown:unknown"
+   }
+  },
+  "intrinsics": {
+   "category": {
+    "stringValue": "datastore"
+   },
+   "component": {
+    "stringValue": "SQLite"
+   },
+   "duration": {
+    "doubleValue": 1.3e-05
+   },
+   "guid": {
+    "stringValue": "edc7555b7cefa9d1"
+   },
+   "name": {
+    "stringValue": "Datastore/statement/SQLite/t/select"
+   },
+   "parentId": {
+    "stringValue": "b57e8b72fd4914d2"
+   },
+   "priority": {
+    "doubleValue": 1.2877604788816974
+   },
+   "sampled": {
+    "boolValue": true
+   },
+   "span.kind": {
+    "stringValue": "client"
+   },
+   "timestamp": {
+    "intValue": "1797591301167"
+   },
+   "traceId": {
+    "stringValue": "5b947d811f7e2799"
+   },
+   "transactionId": {
+    "stringValue": "5b947d811f7e2799"
+   },
+   "type": {
+    "stringValue": "Span"
+   }
+  },
+  "traceId": "5b947d811f7e2799"
+ },
+ {
+  "agentAttributes": {
+   "http.method": {
+    "stringValue": "GET"
+   },
+   "http.statusCode": {
+    "intValue": "200"
+   },
+   "http.url": {
+    "stringValue": "http://127.0.0.1:5003/downstream"
+   }
+  },
+  "intrinsics": {
+   "category": {
+    "stringValue": "http"
+   },
+   "component": {
+    "stringValue": "curl"
+   },
+   "duration": {
+    "doubleValue": 0.010867
+   },
+   "guid": {
+    "stringValue": "9ac196a162c9cc14"
+   },
+   "name": {
+    "stringValue": "External/127.0.0.1/all"
+   },
+   "parentId": {
+    "stringValue": "b57e8b72fd4914d2"
+   },
+   "priority": {
+    "doubleValue": 1.2877604788816974
+   },
+   "sampled": {
+    "boolValue": true
+   },
+   "span.kind": {
+    "stringValue": "client"
+   },
+   "timestamp": {
+    "intValue": "1797591301167"
+   },
+   "traceId": {
+    "stringValue": "5b947d811f7e2799"
+   },
+   "transactionId": {
+    "stringValue": "5b947d811f7e2799"
+   },
+   "type": {
+    "stringValue": "Span"
+   }
+  },
+  "traceId": "5b947d811f7e2799"
+ },
+ {
+  "agentAttributes": {
+   "http.statusCode": {
+    "intValue": "200"
+   },
+   "httpResponseCode": {
+    "stringValue": "200"
+   },
+   "request.headers.accept": {
+    "stringValue": "*/*"
+   },
+   "request.headers.host": {
+    "stringValue": "127.0.0.1:5003"
+   },
+   "request.method": {
+    "stringValue": "GET"
+   },
+   "request.uri": {
+    "stringValue": "/work"
+   },
+   "response.headers.contentType": {
+    "stringValue": "text/html"
+   },
+   "response.statusCode": {
+    "intValue": "200"
+   }
+  },
+  "intrinsics": {
+   "category": {
+    "stringValue": "generic"
+   },
+   "duration": {
+    "doubleValue": 0.032343
+   },
+   "guid": {
+    "stringValue": "b57e8b72fd4914d2"
+   },
+   "name": {
+    "stringValue": "WebTransaction/Uri/index.php"
+   },
+   "nr.entryPoint": {
+    "boolValue": true
+   },
+   "priority": {
+    "doubleValue": 1.2877604788816974
+   },
+   "sampled": {
+    "boolValue": true
+   },
+   "timestamp": {
+    "intValue": "1797591301166"
+   },
+   "traceId": {
+    "stringValue": "5b947d811f7e2799"
+   },
+   "transaction.name": {
+    "stringValue": "WebTransaction/Uri/index.php"
+   },
+   "transactionId": {
+    "stringValue": "5b947d811f7e2799"
+   },
+   "type": {
+    "stringValue": "Span"
+   }
+  },
+  "traceId": "5b947d811f7e2799"
+ },
+ {
+  "agentAttributes": {
+   "db.statement": {
+    "stringValue": "create table t (id integer, name text)"
+   },
+   "peer.address": {
+    "stringValue": "unknown:unknown"
+   }
+  },
+  "intrinsics": {
+   "category": {
+    "stringValue": "datastore"
+   },
+   "component": {
+    "stringValue": "SQLite"
+   },
+   "duration": {
+    "doubleValue": 0.000169
+   },
+   "guid": {
+    "stringValue": "8bffbefa5f9c7104"
+   },
+   "name": {
+    "stringValue": "Datastore/statement/SQLite/t/create"
+   },
+   "parentId": {
+    "stringValue": "272ba75a592c6eed"
+   },
+   "priority": {
+    "doubleValue": 1.876841103544912
+   },
+   "sampled": {
+    "boolValue": true
+   },
+   "span.kind": {
+    "stringValue": "client"
+   },
+   "timestamp": {
+    "intValue": "1797591302221"
+   },
+   "traceId": {
+    "stringValue": "b5c6f8b8ae505b0b"
+   },
+   "transactionId": {
+    "stringValue": "b5c6f8b8ae505b0b"
+   },
+   "type": {
+    "stringValue": "Span"
+   }
+  },
+  "traceId": "b5c6f8b8ae505b0b"
+ },
+ {
+  "agentAttributes": {
+   "db.statement": {
+    "stringValue": "select * from t where id = ?"
+   },
+   "peer.address": {
+    "stringValue": "unknown:unknown"
+   }
+  },
+  "intrinsics": {
+   "category": {
+    "stringValue": "datastore"
+   },
+   "component": {
+    "stringValue": "SQLite"
+   },
+   "duration": {
+    "doubleValue": 8e-06
+   },
+   "guid": {
+    "stringValue": "1e12aa53f0d3ecf0"
+   },
+   "name": {
+    "stringValue": "Datastore/statement/SQLite/t/select"
+   },
+   "parentId": {
+    "stringValue": "272ba75a592c6eed"
+   },
+   "priority": {
+    "doubleValue": 1.876841103544912
+   },
+   "sampled": {
+    "boolValue": true
+   },
+   "span.kind": {
+    "stringValue": "client"
+   },
+   "timestamp": {
+    "intValue": "1797591302221"
+   },
+   "traceId": {
+    "stringValue": "b5c6f8b8ae505b0b"
+   },
+   "transactionId": {
+    "stringValue": "b5c6f8b8ae505b0b"
+   },
+   "type": {
+    "stringValue": "Span"
+   }
+  },
+  "traceId": "b5c6f8b8ae505b0b"
+ },
+ {
+  "agentAttributes": {
+   "http.method": {
+    "stringValue": "GET"
+   },
+   "http.statusCode": {
+    "intValue": "200"
+   },
+   "http.url": {
+    "stringValue": "http://127.0.0.1:5003/downstream"
+   }
+  },
+  "intrinsics": {
+   "category": {
+    "stringValue": "http"
+   },
+   "component": {
+    "stringValue": "curl"
+   },
+   "duration": {
+    "doubleValue": 0.011922
+   },
+   "guid": {
+    "stringValue": "4b064bae0fc36fe5"
+   },
+   "name": {
+    "stringValue": "External/127.0.0.1/all"
+   },
+   "parentId": {
+    "stringValue": "272ba75a592c6eed"
+   },
+   "priority": {
+    "doubleValue": 1.876841103544912
+   },
+   "sampled": {
+    "boolValue": true
+   },
+   "span.kind": {
+    "stringValue": "client"
+   },
+   "timestamp": {
+    "intValue": "1797591302221"
+   },
+   "traceId": {
+    "stringValue": "b5c6f8b8ae505b0b"
+   },
+   "transactionId": {
+    "stringValue": "b5c6f8b8ae505b0b"
+   },
+   "type": {
+    "stringValue": "Span"
+   }
+  },
+  "traceId": "b5c6f8b8ae505b0b"
+ },
+ {
+  "agentAttributes": {
+   "http.statusCode": {
+    "intValue": "200"
+   },
+   "httpResponseCode": {
+    "stringValue": "200"
+   },
+   "request.headers.accept": {
+    "stringValue": "*/*"
+   },
+   "request.headers.host": {
+    "stringValue": "127.0.0.1:5003"
+   },
+   "request.method": {
+    "stringValue": "GET"
+   },
+   "request.uri": {
+    "stringValue": "/work"
+   },
+   "response.headers.contentType": {
+    "stringValue": "text/html"
+   },
+   "response.statusCode": {
+    "intValue": "200"
+   }
+  },
+  "intrinsics": {
+   "category": {
+    "stringValue": "generic"
+   },
+   "duration": {
+    "doubleValue": 0.032826
+   },
+   "guid": {
+    "stringValue": "272ba75a592c6eed"
+   },
+   "name": {
+    "stringValue": "WebTransaction/Uri/index.php"
+   },
+   "nr.entryPoint": {
+    "boolValue": true
+   },
+   "priority": {
+    "doubleValue": 1.876841103544912
+   },
+   "sampled": {
+    "boolValue": true
+   },
+   "timestamp": {
+    "intValue": "1797591302221"
+   },
+   "traceId": {
+    "stringValue": "b5c6f8b8ae505b0b"
+   },
+   "transaction.name": {
+    "stringValue": "WebTransaction/Uri/index.php"
+   },
+   "transactionId": {
+    "stringValue": "b5c6f8b8ae505b0b"
+   },
+   "type": {
+    "stringValue": "Span"
+   }
+  },
+  "traceId": "b5c6f8b8ae505b0b"
+ }
+]

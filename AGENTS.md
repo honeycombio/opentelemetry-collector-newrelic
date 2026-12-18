@@ -6,9 +6,10 @@ Guidance for coding agents working in this repo.
 
 OpenTelemetry Collector components that accept telemetry from New Relic APM language agents.
 Each component is its own Go module in its own directory, listed in `go.work`. Today there is one:
-`newrelicreceiver`, which stands in for the New Relic collector that agents report to. The
-receiver README describes the agent protocol it handles and how each field maps to OpenTelemetry;
-keep it accurate when behavior changes.
+`newrelicreceiver`, which stands in for the New Relic collector that agents report to, and for the
+Infinite Tracing trace observer they stream spans to. The receiver README describes the agent
+protocol it handles and how each field maps to OpenTelemetry; keep it accurate when behavior
+changes.
 
 The components may later be donated to opentelemetry-collector-contrib, so they keep contrib's
 layout: `metadata.yaml` with generated files from mdatagen, `config.go`, `factory.go`, tests next
@@ -36,7 +37,9 @@ release (see `BUILDER_VERSION` in the `Makefile`). Upgrade them together.
 - The receiver keeps no shared state: agent metadata travels in the run ID it returns from
   `connect`. Keep it that way so replicas and restarts need no coordination.
 - In passthrough mode, New Relic must receive exactly what the agent sent, apart from the run ID
-  and `redirect_host`. Do not change what is forwarded without saying so in the README.
+  and `redirect_host`. The exceptions, all for the trace observer, are the blanked trace observer
+  settings in connect and the `span_event_data` the receiver builds from streamed spans. Do not
+  change what is forwarded without saying so in the README.
 - Add a line to the component's `CHANGELOG.md` under "Unreleased" for every user-visible change.
 
 ## Commits and pull requests

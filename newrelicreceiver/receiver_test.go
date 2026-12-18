@@ -24,6 +24,7 @@ import (
 	"go.opentelemetry.io/collector/consumer/consumererror"
 	"go.opentelemetry.io/collector/consumer/consumertest"
 	"go.opentelemetry.io/collector/pdata/ptrace"
+	"go.opentelemetry.io/collector/receiver"
 	"go.opentelemetry.io/collector/receiver/receivertest"
 
 	"github.com/honeycombio/opentelemetry-collector-newrelic/newrelicreceiver/internal/metadata"
@@ -353,24 +354,34 @@ func TestConfiguredRedirectHost(t *testing.T) {
 // startReceiver starts a receiver for both signals on a free local port with the given
 // overrides and returns its address.
 func startReceiver(t *testing.T, overrides *Config, traces consumer.Traces, metrics consumer.Metrics) string {
-	ln, err := net.Listen("tcp", "localhost:0")
-	require.NoError(t, err)
-	addr := ln.Addr().String()
-	require.NoError(t, ln.Close())
+	addr, r := newStartedReceiver(t, overrides, traces, metrics)
+	t.Cleanup(func() { require.NoError(t, r.Shutdown(context.Background())) }) //nolint:usetesting // t.Context is canceled before cleanup
+	return addr
+}
 
+// newStartedReceiver is startReceiver for tests that shut the receiver down themselves.
+func newStartedReceiver(t *testing.T, overrides *Config, traces consumer.Traces, metrics consumer.Metrics) (string, receiver.Traces) {
+	addr := freeAddr(t)
 	factory := NewFactory()
 	cfg := factory.CreateDefaultConfig().(*Config)
 	cfg.ServerConfig.NetAddr.Endpoint = addr
 	cfg.RedirectHost = overrides.RedirectHost
 	cfg.Upstream = overrides.Upstream
+	cfg.Observer = overrides.Observer
 	set := receivertest.NewNopSettings(metadata.Type)
 	r, err := factory.CreateTraces(t.Context(), set, cfg, traces)
 	require.NoError(t, err)
 	_, err = factory.CreateMetrics(t.Context(), set, cfg, metrics)
 	require.NoError(t, err)
 	require.NoError(t, r.Start(t.Context(), componenttest.NewNopHost()))
-	t.Cleanup(func() { require.NoError(t, r.Shutdown(context.Background())) }) //nolint:usetesting // t.Context is canceled before cleanup
-	return addr
+	return addr, r
+}
+
+func freeAddr(t *testing.T) string {
+	ln, err := net.Listen("tcp", "localhost:0")
+	require.NoError(t, err)
+	require.NoError(t, ln.Close())
+	return ln.Addr().String()
 }
 
 // post sends one agent call and decodes return_value into out when it is not nil.

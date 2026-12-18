@@ -20,8 +20,13 @@ const unknownValue = "unknown"
 var dbSystems = map[string]string{
 	"Cassandra":     "cassandra",
 	"Couchbase":     "couchbase",
+	"CouchDB":       "couchdb",
+	"Derby":         "derby",
 	"DynamoDB":      "aws.dynamodb",
 	"Elasticsearch": "elasticsearch",
+	"Firebird":      "firebirdsql",
+	"IBMDB2":        "ibm.db2",
+	"Informix":      "ibm.informix",
 	"Memcached":     "memcached",
 	"MongoDB":       "mongodb",
 	"MSSQL":         "microsoft.sql_server",

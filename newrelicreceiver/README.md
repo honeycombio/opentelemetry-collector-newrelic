@@ -2,7 +2,8 @@
 # New Relic Receiver
 
 The New Relic receiver accepts data from New Relic APM language agents by acting as the New Relic
-collector those agents report to, and converts it to OpenTelemetry.
+collector those agents report to, and as the Infinite Tracing trace observer they stream spans to,
+and converts it to OpenTelemetry.
 
 | Status        |           |
 | ------------- |-----------|
@@ -22,6 +23,10 @@ instead of `collector.newrelic.com`.
 This receiver is in development. It converts span events (`span_event_data`) to traces and
 timeslice metrics (`metric_data`) to metrics. It accepts the rest of the agent protocol, such as
 transaction events and error traces, so that agents keep working, but it drops that data.
+
+It can also take the place of New Relic's Infinite Tracing trace observer. Agents whose trace
+observer host points at the receiver stream every span of every transaction to it over gRPC, and
+the receiver converts them to traces the same way. See [Trace observer](#trace-observer).
 
 The receiver follows the [OpenTelemetry semantic conventions](https://opentelemetry.io/docs/specs/semconv/)
 where New Relic data matches them. New Relic concepts with no convention use the `newrelic.`
@@ -59,6 +64,7 @@ plus:
 | `primary_application_id` | `1` | Application ID returned to agents in the connect reply, used in distributed tracing headers. |
 | `sampling_target` | `10` | Transactions per minute that each agent samples. Agents send spans only for sampled transactions. |
 | `upstream` | Not set | [HTTP client settings](https://github.com/open-telemetry/opentelemetry-collector/blob/main/config/confighttp/README.md#client-configuration) for New Relic. When set, the receiver runs in passthrough mode. |
+| `observer` | Not set | [gRPC server settings](https://github.com/open-telemetry/opentelemetry-collector/blob/main/config/configgrpc/README.md#server-configuration) for the trace observer. When set, the receiver also serves the Infinite Tracing protocol. Without `endpoint`, it listens on `localhost:4443`. |
 
 ## Passthrough mode
 
@@ -100,6 +106,77 @@ cache sends its own preconnect, so no state needs sharing.
 The receiver is the only path from the agents to New Relic in this mode, so run it with the same
 availability as New Relic's collector.
 
+## Trace observer
+
+Agents send spans in `span_event_data` only for the transactions they sample, about ten a minute
+by default. With a trace observer, an agent builds spans for every transaction and streams them
+all, and each span says in `sampled` and `priority` whether New Relic would have kept it. The
+receiver serves that stream, so the pipeline sees every span and can sample them itself, for
+example with a tail sampling processor.
+
+```yaml
+receivers:
+  newrelic:
+    endpoint: 0.0.0.0:443
+    tls:
+      cert_file: /etc/otelcol/tls/cert.pem
+      key_file: /etc/otelcol/tls/key.pem
+    observer:
+      endpoint: 0.0.0.0:4443
+      tls:
+        cert_file: /etc/otelcol/tls/cert.pem
+        key_file: /etc/otelcol/tls/key.pem
+```
+
+Agents still connect over HTTP first, so the receiver needs its HTTP endpoint as well, and the
+agent's collector host must point at it. Then point the agent's trace observer at the `observer`
+endpoint. The agents dial it with TLS and trust the system certificate authorities, so use a
+certificate they trust. The Go agent uses plaintext when the host is `localhost`.
+
+| Agent | Settings |
+| --- | --- |
+| Go | `Config.InfiniteTracing.TraceObserver.Host` and `.Port` |
+| Python | `infinite_tracing.trace_observer_host` and `infinite_tracing.trace_observer_port`, and `pip install newrelic[infinite-tracing]` |
+| PHP | `newrelic.infinite_tracing.trace_observer.host` and `.port` |
+
+The stream carries no application name, but it carries the agent's run token, which is the run ID
+that the receiver returned from connect. The receiver decodes it for `service.name`, `host.name`,
+and the SDK language and version, as for the HTTP calls, and keeps no state. A stream with a
+token that the receiver did not issue, such as one from an agent that connected to New Relic
+directly, is refused with `UNAUTHENTICATED`: the agent backs off and retries. The receiver never
+answers `UNIMPLEMENTED`, which makes the Go and Python agents stop streaming for good.
+
+The receiver passes each message of the stream to the pipeline as one batch, so use the batch
+settings of an exporter, or a processor, to combine them. It answers every message with a
+`RecordStatus`. When the pipeline returns an error that retrying could fix, it ends the stream
+with `UNAVAILABLE`, and the agent backs off and keeps its queued spans. When the error is
+permanent, it drops that message and keeps the stream. On shutdown it ends the open streams, and
+closes the server when the shutdown deadline passes.
+
+### Trace observer in passthrough mode
+
+With `upstream` set, New Relic would get no spans from an agent that streams them, because the
+agent sends no `span_event_data`. The receiver therefore builds `span_event_data` from the
+streamed spans and sends it to New Relic as the agent would, under the agent's New Relic run ID:
+
+- Only spans with `sampled` set to true go to New Relic, and the pipeline gets all of them. Each
+  harvest, which lasts as long as New Relic's `span_event_harvest_config.report_period_ms`, sends
+  at most `harvest_limit` spans, the highest `priority` first, and reports the number of sampled
+  spans in `events_seen`. The receiver keeps both settings, with the headers of the agent's
+  connect call, in the run ID it returns from connect.
+- The receiver blanks the trace observer host and port in the connect call it forwards, so New
+  Relic sees an agent with no trace observer. Go reports them as `InfiniteTracing.TraceObserver`
+  and PHP as `newrelic.infinite_tracing.trace_observer.*`. Python does not report them in connect,
+  but does in `agent_settings`, which the receiver forwards unchanged.
+- The streamed spans reach the pipeline as soon as they arrive. New Relic gets them at the end of
+  each harvest. A harvest that New Relic rejects or cannot receive is logged and dropped, because
+  the stream cannot ask the agent to send it again. The last harvest of a stream is sent when the
+  stream ends.
+
+The rebuilt `span_event_data` matches what the Go agent sends itself: the same headers, and the
+same fields with the same types. Whether New Relic accepts it has not been tested, because that
+needs a New Relic account.
+
 ## Distributed tracing
 
 Agents propagate W3C `traceparent` and `tracestate` headers as well as their own `newrelic`
@@ -113,7 +190,8 @@ values so that both sides trust each other's `tracestate`.
 
 ### Resource
 
-The receiver sets these resource attributes from the agent's connect call:
+The receiver sets these resource attributes from the agent's connect call, or from the run token
+of a trace observer stream, which is the run ID from that call:
 
 | Attribute | Source |
 | --- | --- |
@@ -140,7 +218,8 @@ parent span IDs. Trace IDs shorter than 128 bits are left-padded with zeros.
 | Web transaction entry span | Name `{http.request.method}`; `url.scheme`, `url.path`, `server.address`, `http.response.status_code`, request and response header attributes |
 | `code.namespace`, `code.function`, `code.filepath`, `code.lineno` | `code.function.name`, `code.file.path`, `code.line.number` |
 | `error.class`, `error.message` | Error status with the message, `error.type`, and an `exception` event |
-| Other intrinsics, such as `transactionId` and `transaction.name` (`sampled` is dropped, as agents send only sampled spans) | `newrelic.transaction.id`, `newrelic.transaction.name`, and other `newrelic.*` attributes |
+| `sampled`, only on spans streamed to the trace observer, as `span_event_data` has only sampled spans | `newrelic.sampled` |
+| Other intrinsics, such as `transactionId`, `transaction.name` and `priority` | `newrelic.transaction.id`, `newrelic.transaction.name`, `newrelic.priority`, and other `newrelic.*` attributes |
 | User (custom) attributes | Unchanged |
 
 Agents do not report the HTTP route, so web transaction spans are named by method alone, as the

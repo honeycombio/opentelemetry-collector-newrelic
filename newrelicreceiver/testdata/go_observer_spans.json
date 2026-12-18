@@ -1,0 +1,442 @@
+[
+ {
+  "agentAttributes": {
+   "code.filepath": {
+    "stringValue": "/srv/app/main.go"
+   },
+   "code.function": {
+    "stringValue": "func4"
+   },
+   "code.lineno": {
+    "intValue": "64"
+   },
+   "code.namespace": {
+    "stringValue": "main.main"
+   },
+   "error.class": {
+    "stringValue": "500"
+   },
+   "error.message": {
+    "stringValue": "Internal Server Error"
+   },
+   "http.statusCode": {
+    "intValue": "500"
+   },
+   "httpResponseCode": {
+    "stringValue": "500"
+   },
+   "request.headers.host": {
+    "stringValue": "127.0.0.1:5010"
+   },
+   "request.method": {
+    "stringValue": "GET"
+   },
+   "request.uri": {
+    "stringValue": "/boom"
+   },
+   "response.headers.contentType": {
+    "stringValue": "text/plain; charset=utf-8"
+   }
+  },
+  "intrinsics": {
+   "category": {
+    "stringValue": "generic"
+   },
+   "duration": {
+    "doubleValue": 9.7101e-05
+   },
+   "guid": {
+    "stringValue": "5d183d510ac4c64d"
+   },
+   "name": {
+    "stringValue": "WebTransaction/Go/GET /boom"
+   },
+   "nr.entryPoint": {
+    "boolValue": true
+   },
+   "priority": {
+    "doubleValue": 1.5554242134094238
+   },
+   "sampled": {
+    "boolValue": true
+   },
+   "timestamp": {
+    "intValue": "1797591094061"
+   },
+   "traceId": {
+    "stringValue": "9de034f938d8a0a85bd510d684210dcb"
+   },
+   "transaction.name": {
+    "stringValue": "WebTransaction/Go/GET /boom"
+   },
+   "transactionId": {
+    "stringValue": "9de034f938d8a0a8"
+   },
+   "type": {
+    "stringValue": "Span"
+   }
+  },
+  "traceId": "9de034f938d8a0a85bd510d684210dcb"
+ },
+ {
+  "agentAttributes": {
+   "code.filepath": {
+    "stringValue": "/srv/app/main.go"
+   },
+   "code.function": {
+    "stringValue": "func3"
+   },
+   "code.lineno": {
+    "intValue": "60"
+   },
+   "code.namespace": {
+    "stringValue": "main.main"
+   },
+   "http.statusCode": {
+    "intValue": "200"
+   },
+   "httpResponseCode": {
+    "stringValue": "200"
+   },
+   "parent.account": {
+    "stringValue": "1"
+   },
+   "parent.app": {
+    "stringValue": "1"
+   },
+   "parent.transportDuration": {
+    "doubleValue": 0.001259191
+   },
+   "parent.transportType": {
+    "stringValue": "HTTP"
+   },
+   "parent.type": {
+    "stringValue": "App"
+   },
+   "request.headers.host": {
+    "stringValue": "127.0.0.1:5010"
+   },
+   "request.method": {
+    "stringValue": "GET"
+   },
+   "request.uri": {
+    "stringValue": "/leaf"
+   }
+  },
+  "intrinsics": {
+   "category": {
+    "stringValue": "generic"
+   },
+   "duration": {
+    "doubleValue": 0.002384806
+   },
+   "guid": {
+    "stringValue": "1b3003884157b656"
+   },
+   "name": {
+    "stringValue": "WebTransaction/Go/GET /leaf"
+   },
+   "nr.entryPoint": {
+    "boolValue": true
+   },
+   "parentId": {
+    "stringValue": "592be7253807eaa4"
+   },
+   "priority": {
+    "doubleValue": 1.7029449939727783
+   },
+   "sampled": {
+    "boolValue": true
+   },
+   "timestamp": {
+    "intValue": "1797591094269"
+   },
+   "traceId": {
+    "stringValue": "6174a02244751cc3e3e49580f77e8a9c"
+   },
+   "transaction.name": {
+    "stringValue": "WebTransaction/Go/GET /leaf"
+   },
+   "transactionId": {
+    "stringValue": "1cb4c60a3bc5f15a"
+   },
+   "trustedParentId": {
+    "stringValue": "592be7253807eaa4"
+   },
+   "type": {
+    "stringValue": "Span"
+   }
+  },
+  "traceId": "6174a02244751cc3e3e49580f77e8a9c"
+ },
+ {
+  "agentAttributes": {
+   "db.collection": {
+    "stringValue": "users"
+   },
+   "db.instance": {
+    "stringValue": "app"
+   },
+   "db.statement": {
+    "stringValue": "SELECT * FROM users WHERE id = $1"
+   },
+   "peer.address": {
+    "stringValue": "db.local:5432"
+   },
+   "peer.hostname": {
+    "stringValue": "db.local"
+   }
+  },
+  "intrinsics": {
+   "category": {
+    "stringValue": "datastore"
+   },
+   "component": {
+    "stringValue": "Postgres"
+   },
+   "duration": {
+    "doubleValue": 0.005366785
+   },
+   "guid": {
+    "stringValue": "9b1be82dae86dd6d"
+   },
+   "name": {
+    "stringValue": "Datastore/statement/Postgres/users/SELECT"
+   },
+   "parentId": {
+    "stringValue": "73a9e8df3dbe140a"
+   },
+   "priority": {
+    "doubleValue": 1.7029449939727783
+   },
+   "sampled": {
+    "boolValue": true
+   },
+   "span.kind": {
+    "stringValue": "client"
+   },
+   "timestamp": {
+    "intValue": "1797591094263"
+   },
+   "traceId": {
+    "stringValue": "6174a02244751cc3e3e49580f77e8a9c"
+   },
+   "transactionId": {
+    "stringValue": "6174a02244751cc3"
+   },
+   "type": {
+    "stringValue": "Span"
+   }
+  },
+  "traceId": "6174a02244751cc3e3e49580f77e8a9c"
+ },
+ {
+  "agentAttributes": {
+   "http.method": {
+    "stringValue": "GET"
+   },
+   "http.statusCode": {
+    "intValue": "200"
+   },
+   "http.url": {
+    "stringValue": "http://127.0.0.1:5010/leaf"
+   }
+  },
+  "intrinsics": {
+   "category": {
+    "stringValue": "http"
+   },
+   "component": {
+    "stringValue": "http"
+   },
+   "duration": {
+    "doubleValue": 0.003261372
+   },
+   "guid": {
+    "stringValue": "592be7253807eaa4"
+   },
+   "name": {
+    "stringValue": "External/127.0.0.1:5010/http/GET"
+   },
+   "parentId": {
+    "stringValue": "73a9e8df3dbe140a"
+   },
+   "priority": {
+    "doubleValue": 1.7029449939727783
+   },
+   "sampled": {
+    "boolValue": true
+   },
+   "span.kind": {
+    "stringValue": "client"
+   },
+   "timestamp": {
+    "intValue": "1797591094268"
+   },
+   "traceId": {
+    "stringValue": "6174a02244751cc3e3e49580f77e8a9c"
+   },
+   "transactionId": {
+    "stringValue": "6174a02244751cc3"
+   },
+   "type": {
+    "stringValue": "Span"
+   }
+  },
+  "traceId": "6174a02244751cc3e3e49580f77e8a9c"
+ },
+ {
+  "agentAttributes": {
+   "code.filepath": {
+    "stringValue": "/srv/app/main.go"
+   },
+   "code.function": {
+    "stringValue": "func2"
+   },
+   "code.lineno": {
+    "intValue": "42"
+   },
+   "code.namespace": {
+    "stringValue": "main.main"
+   },
+   "http.statusCode": {
+    "intValue": "200"
+   },
+   "httpResponseCode": {
+    "stringValue": "200"
+   },
+   "request.headers.host": {
+    "stringValue": "127.0.0.1:5010"
+   },
+   "request.method": {
+    "stringValue": "GET"
+   },
+   "request.uri": {
+    "stringValue": "/work"
+   }
+  },
+  "intrinsics": {
+   "category": {
+    "stringValue": "generic"
+   },
+   "duration": {
+    "doubleValue": 0.008963114
+   },
+   "guid": {
+    "stringValue": "73a9e8df3dbe140a"
+   },
+   "name": {
+    "stringValue": "WebTransaction/Go/GET /work"
+   },
+   "nr.entryPoint": {
+    "boolValue": true
+   },
+   "priority": {
+    "doubleValue": 1.7029449939727783
+   },
+   "sampled": {
+    "boolValue": true
+   },
+   "timestamp": {
+    "intValue": "1797591094262"
+   },
+   "traceId": {
+    "stringValue": "6174a02244751cc3e3e49580f77e8a9c"
+   },
+   "transaction.name": {
+    "stringValue": "WebTransaction/Go/GET /work"
+   },
+   "transactionId": {
+    "stringValue": "6174a02244751cc3"
+   },
+   "type": {
+    "stringValue": "Span"
+   }
+  },
+  "traceId": "6174a02244751cc3e3e49580f77e8a9c",
+  "userAttributes": {
+   "order.id": {
+    "intValue": "7"
+   }
+  }
+ },
+ {
+  "agentAttributes": {
+   "code.filepath": {
+    "stringValue": "/srv/app/main.go"
+   },
+   "code.function": {
+    "stringValue": "func4"
+   },
+   "code.lineno": {
+    "intValue": "64"
+   },
+   "code.namespace": {
+    "stringValue": "main.main"
+   },
+   "error.class": {
+    "stringValue": "500"
+   },
+   "error.message": {
+    "stringValue": "Internal Server Error"
+   },
+   "http.statusCode": {
+    "intValue": "500"
+   },
+   "httpResponseCode": {
+    "stringValue": "500"
+   },
+   "request.headers.host": {
+    "stringValue": "127.0.0.1:5010"
+   },
+   "request.method": {
+    "stringValue": "GET"
+   },
+   "request.uri": {
+    "stringValue": "/boom"
+   },
+   "response.headers.contentType": {
+    "stringValue": "text/plain; charset=utf-8"
+   }
+  },
+  "intrinsics": {
+   "category": {
+    "stringValue": "generic"
+   },
+   "duration": {
+    "doubleValue": 4.6585e-05
+   },
+   "guid": {
+    "stringValue": "f1a5e161de0deed2"
+   },
+   "name": {
+    "stringValue": "WebTransaction/Go/GET /boom"
+   },
+   "nr.entryPoint": {
+    "boolValue": true
+   },
+   "priority": {
+    "doubleValue": 1.7105237245559692
+   },
+   "sampled": {
+    "boolValue": true
+   },
+   "timestamp": {
+    "intValue": "1797591094272"
+   },
+   "traceId": {
+    "stringValue": "5df63c4f6663737bc153d9b61a60d740"
+   },
+   "transaction.name": {
+    "stringValue": "WebTransaction/Go/GET /boom"
+   },
+   "transactionId": {
+    "stringValue": "5df63c4f6663737b"
+   },
+   "type": {
+    "stringValue": "Span"
+   }
+  },
+  "traceId": "5df63c4f6663737bc153d9b61a60d740"
+ }
+]

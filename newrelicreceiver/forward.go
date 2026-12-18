@@ -191,6 +191,9 @@ func (r *newRelicReceiver) forwardConnect(w http.ResponseWriter, req *http.Reque
 		r.upstreamFailed(w, "connect", err)
 		return
 	}
+	if r.cfg.Observer.HasValue() {
+		body = blankTraceObserver(body)
+	}
 	reply, err := r.forwarder.send(req.Context(), host, req, "", body, true)
 	if err != nil {
 		r.upstreamFailed(w, "connect", err)
@@ -207,6 +210,13 @@ func (r *newRelicReceiver) forwardConnect(w http.ResponseWriter, req *http.Reque
 		if rewriteErr = json.Unmarshal(v["agent_run_id"], &info.NewRelicRunID); rewriteErr != nil {
 			return
 		}
+		var harvest harvestConfig
+		_ = json.Unmarshal(v["span_event_harvest_config"], &harvest)
+		info.SpanHarvestLimit, info.SpanReportPeriodMs = harvest.HarvestLimit, harvest.ReportPeriodMs
+		info.UserAgent = req.UserAgent()
+		info.ContentType = req.Header.Get("Content-Type")
+		info.AcceptEncoding = req.Header.Get("Accept-Encoding")
+		info.ContentEncoding = originalEncoding(req.Context())
 		var runID string
 		if runID, rewriteErr = encodeRunID(info); rewriteErr == nil {
 			v["agent_run_id"], rewriteErr = json.Marshal(runID)
@@ -217,6 +227,51 @@ func (r *newRelicReceiver) forwardConnect(w http.ResponseWriter, req *http.Reque
 		return
 	}
 	writeUpstreamReply(w, reply)
+}
+
+// blankTraceObserver resets the agent's trace observer settings in a connect payload to what an
+// agent without a trace observer sends, so New Relic sees an ordinary agent: the agent streams
+// its spans here, and the receiver sends New Relic the sampled ones itself. The Go agent reports
+// them as InfiniteTracing.TraceObserver.Host and Port, and the PHP agent as flat
+// newrelic.infinite_tracing.trace_observer.host and port settings. The Python agent does not
+// report them in connect. A payload without those settings, or that the receiver cannot parse,
+// is returned as it is.
+func blankTraceObserver(body []byte) []byte {
+	var reqs []map[string]json.RawMessage
+	if json.Unmarshal(body, &reqs) != nil || len(reqs) == 0 {
+		return body
+	}
+	var settings map[string]json.RawMessage
+	if json.Unmarshal(reqs[0]["settings"], &settings) != nil {
+		return body
+	}
+	changed := false
+	var infinite map[string]json.RawMessage
+	var observer map[string]json.RawMessage
+	if json.Unmarshal(settings["InfiniteTracing"], &infinite) == nil && json.Unmarshal(infinite["TraceObserver"], &observer) == nil {
+		observer["Host"], observer["Port"] = json.RawMessage(`""`), json.RawMessage("443")
+		infinite["TraceObserver"], _ = json.Marshal(observer)
+		settings["InfiniteTracing"], _ = json.Marshal(infinite)
+		changed = true
+	}
+	for k, blank := range map[string]string{
+		"newrelic.infinite_tracing.trace_observer.host": `"no value"`,
+		"newrelic.infinite_tracing.trace_observer.port": `"443"`,
+	} {
+		if _, ok := settings[k]; ok {
+			settings[k] = json.RawMessage(blank)
+			changed = true
+		}
+	}
+	if !changed {
+		return body
+	}
+	reqs[0]["settings"], _ = json.Marshal(settings)
+	out, err := json.Marshal(reqs)
+	if err != nil {
+		return body
+	}
+	return out
 }
 
 // forwardHarvest relays any other call with New Relic's run ID. It reports whether New Relic

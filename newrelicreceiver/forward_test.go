@@ -36,6 +36,7 @@ type fakeNewRelic struct {
 type fakeCall struct {
 	method, runID, encoding, header string
 	body                            []byte
+	headers                         http.Header
 }
 
 func newFakeNewRelic(t *testing.T) *fakeNewRelic {
@@ -54,13 +55,13 @@ func newFakeNewRelic(t *testing.T) *fakeNewRelic {
 		q := req.URL.Query()
 		f.mu.Lock()
 		defer f.mu.Unlock()
-		f.calls = append(f.calls, fakeCall{q.Get("method"), q.Get("run_id"), req.Header.Get("Content-Encoding"), req.Header.Get("X-Nr-Test"), body})
+		f.calls = append(f.calls, fakeCall{q.Get("method"), q.Get("run_id"), req.Header.Get("Content-Encoding"), req.Header.Get("X-Nr-Test"), body, req.Header.Clone()})
 		switch q.Get("method") {
 		case "preconnect":
 			f.preconnects++
 			_, _ = io.WriteString(w, `{"return_value":{"redirect_host":"`+req.Host+`","security_policies":{"record_sql":{"enabled":false,"required":false}}}}`)
 		case "connect":
-			_, _ = io.WriteString(w, `{"return_value":{"agent_run_id":"`+fakeNRRunID+`","sampling_target":7,"request_headers_map":{"X-NR-Test":"abc"}}}`)
+			_, _ = io.WriteString(w, `{"return_value":{"agent_run_id":"`+fakeNRRunID+`","sampling_target":7,"span_event_harvest_config":{"report_period_ms":100,"harvest_limit":2},"request_headers_map":{"X-NR-Test":"abc"}}}`)
 		default:
 			w.WriteHeader(f.status)
 			_, _ = io.WriteString(w, `{"return_value":null}`)
@@ -80,6 +81,19 @@ func (f *fakeNewRelic) setStatus(code int) {
 	f.mu.Lock()
 	f.status = code
 	f.mu.Unlock()
+}
+
+// callsTo returns the calls received for a method.
+func (f *fakeNewRelic) callsTo(method string) []fakeCall {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	var calls []fakeCall
+	for _, c := range f.calls {
+		if c.method == method {
+			calls = append(calls, c)
+		}
+	}
+	return calls
 }
 
 func (f *fakeNewRelic) last() fakeCall {

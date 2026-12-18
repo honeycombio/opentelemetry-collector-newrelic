@@ -5,7 +5,7 @@ their data can go to any OpenTelemetry backend without changing the instrumented
 
 | Component | Description |
 | --- | --- |
-| [`newrelicreceiver`](newrelicreceiver) | Stands in for the New Relic collector that APM agents report to. Converts span events to traces and timeslice metrics to metrics, following the OpenTelemetry semantic conventions. In passthrough mode it forwards every agent call to New Relic and converts a copy. |
+| [`newrelicreceiver`](newrelicreceiver) | Stands in for the New Relic collector that APM agents report to. Converts span events to traces and timeslice metrics to metrics, following the OpenTelemetry semantic conventions. It also serves the Infinite Tracing trace observer protocol, so agents can stream every span to it. In passthrough mode it forwards every agent call to New Relic and converts a copy. |
 
 The components are in development. They have been tested with the Go 3.46, Python 14.4 and PHP
 12.15 agents, against a stand-in for New Relic's collector.

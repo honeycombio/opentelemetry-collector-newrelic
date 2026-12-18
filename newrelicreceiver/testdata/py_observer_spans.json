@@ -1,0 +1,1239 @@
+[
+ {
+  "agentAttributes": {
+   "code.filepath": {
+    "stringValue": "/srv/app/venv/lib/python3.13/site-packages/flask/app.py"
+   },
+   "code.function": {
+    "stringValue": "wsgi_app"
+   },
+   "code.lineno": {
+    "intValue": "1479"
+   },
+   "code.namespace": {
+    "stringValue": "flask.app.Flask"
+   },
+   "http.statusCode": {
+    "intValue": "500"
+   },
+   "request.headers.accept": {
+    "stringValue": "*/*"
+   },
+   "request.headers.host": {
+    "stringValue": "localhost:5020"
+   },
+   "request.headers.userAgent": {
+    "stringValue": "curl/8.14.1"
+   },
+   "request.method": {
+    "stringValue": "GET"
+   },
+   "request.uri": {
+    "stringValue": "/boom"
+   },
+   "response.headers.contentLength": {
+    "intValue": "265"
+   },
+   "response.headers.contentType": {
+    "stringValue": "text/html; charset=utf-8"
+   },
+   "response.status": {
+    "stringValue": "500"
+   }
+  },
+  "intrinsics": {
+   "category": {
+    "stringValue": "generic"
+   },
+   "duration": {
+    "doubleValue": 0.002905607223510742
+   },
+   "guid": {
+    "stringValue": "dabef03bb1bf49b6"
+   },
+   "name": {
+    "stringValue": "Function/__main__:boom"
+   },
+   "nr.entryPoint": {
+    "boolValue": true
+   },
+   "priority": {
+    "doubleValue": 2.939613
+   },
+   "sampled": {
+    "boolValue": true
+   },
+   "timestamp": {
+    "intValue": "1797591437936"
+   },
+   "traceId": {
+    "stringValue": "9fb97597f2df668fd73b6f461d7da19b"
+   },
+   "transaction.name": {
+    "stringValue": "WebTransaction/Function/__main__:boom"
+   },
+   "transactionId": {
+    "stringValue": "9fb97597f2df668f"
+   },
+   "type": {
+    "stringValue": "Span"
+   }
+  },
+  "traceId": "9fb97597f2df668fd73b6f461d7da19b"
+ },
+ {
+  "intrinsics": {
+   "category": {
+    "stringValue": "generic"
+   },
+   "duration": {
+    "doubleValue": 0.002392292022705078
+   },
+   "guid": {
+    "stringValue": "804cc4d4d09bfe7b"
+   },
+   "name": {
+    "stringValue": "string_value: \"Python/WSGI/Application\"\n"
+   },
+   "parentId": {
+    "stringValue": "dabef03bb1bf49b6"
+   },
+   "priority": {
+    "doubleValue": 2.939613
+   },
+   "sampled": {
+    "boolValue": true
+   },
+   "timestamp": {
+    "intValue": "1797591437936"
+   },
+   "traceId": {
+    "stringValue": "9fb97597f2df668fd73b6f461d7da19b"
+   },
+   "transactionId": {
+    "stringValue": "9fb97597f2df668f"
+   },
+   "type": {
+    "stringValue": "Span"
+   }
+  },
+  "traceId": "9fb97597f2df668fd73b6f461d7da19b"
+ },
+ {
+  "agentAttributes": {
+   "code.filepath": {
+    "stringValue": "/srv/app/venv/lib/python3.13/site-packages/flask/app.py"
+   },
+   "code.function": {
+    "stringValue": "wsgi_app"
+   },
+   "code.lineno": {
+    "intValue": "1479"
+   },
+   "code.namespace": {
+    "stringValue": "flask.app.Flask"
+   },
+   "error.class": {
+    "stringValue": "builtins:RuntimeError"
+   },
+   "error.expected": {
+    "boolValue": false
+   },
+   "error.message": {
+    "stringValue": "boom"
+   }
+  },
+  "intrinsics": {
+   "category": {
+    "stringValue": "generic"
+   },
+   "duration": {
+    "doubleValue": 0.0023696422576904297
+   },
+   "guid": {
+    "stringValue": "00e66961c35a62b8"
+   },
+   "name": {
+    "stringValue": "string_value: \"Function/flask.app:Flask.wsgi_app\"\n"
+   },
+   "parentId": {
+    "stringValue": "804cc4d4d09bfe7b"
+   },
+   "priority": {
+    "doubleValue": 2.939613
+   },
+   "sampled": {
+    "boolValue": true
+   },
+   "timestamp": {
+    "intValue": "1797591437936"
+   },
+   "traceId": {
+    "stringValue": "9fb97597f2df668fd73b6f461d7da19b"
+   },
+   "transactionId": {
+    "stringValue": "9fb97597f2df668f"
+   },
+   "type": {
+    "stringValue": "Span"
+   }
+  },
+  "traceId": "9fb97597f2df668fd73b6f461d7da19b"
+ },
+ {
+  "agentAttributes": {
+   "code.filepath": {
+    "stringValue": "/srv/app/app.py"
+   },
+   "code.function": {
+    "stringValue": "boom"
+   },
+   "code.lineno": {
+    "intValue": "21"
+   },
+   "code.namespace": {
+    "stringValue": "__main__"
+   },
+   "error.class": {
+    "stringValue": "builtins:RuntimeError"
+   },
+   "error.expected": {
+    "boolValue": false
+   },
+   "error.message": {
+    "stringValue": "boom"
+   }
+  },
+  "intrinsics": {
+   "category": {
+    "stringValue": "generic"
+   },
+   "duration": {
+    "doubleValue": 1.8358230590820312e-05
+   },
+   "guid": {
+    "stringValue": "a435a61bff51c916"
+   },
+   "name": {
+    "stringValue": "string_value: \"Function/__main__:boom\"\n"
+   },
+   "parentId": {
+    "stringValue": "00e66961c35a62b8"
+   },
+   "priority": {
+    "doubleValue": 2.939613
+   },
+   "sampled": {
+    "boolValue": true
+   },
+   "timestamp": {
+    "intValue": "1797591437936"
+   },
+   "traceId": {
+    "stringValue": "9fb97597f2df668fd73b6f461d7da19b"
+   },
+   "transactionId": {
+    "stringValue": "9fb97597f2df668f"
+   },
+   "type": {
+    "stringValue": "Span"
+   }
+  },
+  "traceId": "9fb97597f2df668fd73b6f461d7da19b"
+ },
+ {
+  "agentAttributes": {
+   "code.filepath": {
+    "stringValue": "/srv/app/venv/lib/python3.13/site-packages/flask/app.py"
+   },
+   "code.function": {
+    "stringValue": "handle_user_exception"
+   },
+   "code.lineno": {
+    "intValue": "779"
+   },
+   "code.namespace": {
+    "stringValue": "flask.app.Flask"
+   },
+   "error.class": {
+    "stringValue": "builtins:RuntimeError"
+   },
+   "error.expected": {
+    "boolValue": false
+   },
+   "error.message": {
+    "stringValue": "boom"
+   }
+  },
+  "intrinsics": {
+   "category": {
+    "stringValue": "generic"
+   },
+   "duration": {
+    "doubleValue": 3.4809112548828125e-05
+   },
+   "guid": {
+    "stringValue": "e5b0513daaf7cdac"
+   },
+   "name": {
+    "stringValue": "string_value: \"Function/flask.app:Flask.handle_user_exception\"\n"
+   },
+   "parentId": {
+    "stringValue": "00e66961c35a62b8"
+   },
+   "priority": {
+    "doubleValue": 2.939613
+   },
+   "sampled": {
+    "boolValue": true
+   },
+   "timestamp": {
+    "intValue": "1797591437937"
+   },
+   "traceId": {
+    "stringValue": "9fb97597f2df668fd73b6f461d7da19b"
+   },
+   "transactionId": {
+    "stringValue": "9fb97597f2df668f"
+   },
+   "type": {
+    "stringValue": "Span"
+   }
+  },
+  "traceId": "9fb97597f2df668fd73b6f461d7da19b"
+ },
+ {
+  "agentAttributes": {
+   "code.filepath": {
+    "stringValue": "/srv/app/venv/lib/python3.13/site-packages/flask/app.py"
+   },
+   "code.function": {
+    "stringValue": "wsgi_app"
+   },
+   "code.lineno": {
+    "intValue": "1479"
+   },
+   "code.namespace": {
+    "stringValue": "flask.app.Flask"
+   },
+   "http.statusCode": {
+    "intValue": "200"
+   },
+   "request.headers.accept": {
+    "stringValue": "*/*"
+   },
+   "request.headers.host": {
+    "stringValue": "127.0.0.1:5020"
+   },
+   "request.headers.userAgent": {
+    "stringValue": "python-requests/2.34.2"
+   },
+   "request.method": {
+    "stringValue": "GET"
+   },
+   "request.uri": {
+    "stringValue": "/leaf"
+   },
+   "response.headers.contentLength": {
+    "intValue": "4"
+   },
+   "response.headers.contentType": {
+    "stringValue": "text/html; charset=utf-8"
+   },
+   "response.status": {
+    "stringValue": "200"
+   }
+  },
+  "intrinsics": {
+   "category": {
+    "stringValue": "generic"
+   },
+   "duration": {
+    "doubleValue": 0.004924297332763672
+   },
+   "guid": {
+    "stringValue": "d56ecf4f13862489"
+   },
+   "name": {
+    "stringValue": "Function/__main__:leaf"
+   },
+   "nr.entryPoint": {
+    "boolValue": true
+   },
+   "parentId": {
+    "stringValue": "77061ab2e6f241dc"
+   },
+   "priority": {
+    "doubleValue": 2.354621
+   },
+   "sampled": {
+    "boolValue": true
+   },
+   "timestamp": {
+    "intValue": "1797591437919"
+   },
+   "traceId": {
+    "stringValue": "b41328c4f87bf008594a6f8ccc52cad0"
+   },
+   "transaction.name": {
+    "stringValue": "WebTransaction/Function/__main__:leaf"
+   },
+   "transactionId": {
+    "stringValue": "7bf8d52585689a8f"
+   },
+   "type": {
+    "stringValue": "Span"
+   }
+  },
+  "traceId": "b41328c4f87bf008594a6f8ccc52cad0"
+ },
+ {
+  "intrinsics": {
+   "category": {
+    "stringValue": "generic"
+   },
+   "duration": {
+    "doubleValue": 0.002854585647583008
+   },
+   "guid": {
+    "stringValue": "106ba3e7e27a1c1d"
+   },
+   "name": {
+    "stringValue": "string_value: \"Python/WSGI/Application\"\n"
+   },
+   "parentId": {
+    "stringValue": "d56ecf4f13862489"
+   },
+   "priority": {
+    "doubleValue": 2.354621
+   },
+   "sampled": {
+    "boolValue": true
+   },
+   "timestamp": {
+    "intValue": "1797591437919"
+   },
+   "traceId": {
+    "stringValue": "b41328c4f87bf008594a6f8ccc52cad0"
+   },
+   "transactionId": {
+    "stringValue": "7bf8d52585689a8f"
+   },
+   "type": {
+    "stringValue": "Span"
+   }
+  },
+  "traceId": "b41328c4f87bf008594a6f8ccc52cad0"
+ },
+ {
+  "agentAttributes": {
+   "code.filepath": {
+    "stringValue": "/srv/app/venv/lib/python3.13/site-packages/flask/app.py"
+   },
+   "code.function": {
+    "stringValue": "wsgi_app"
+   },
+   "code.lineno": {
+    "intValue": "1479"
+   },
+   "code.namespace": {
+    "stringValue": "flask.app.Flask"
+   },
+   "http.statusCode": {
+    "intValue": "200"
+   },
+   "request.headers.accept": {
+    "stringValue": "*/*"
+   },
+   "request.headers.host": {
+    "stringValue": "localhost:5020"
+   },
+   "request.headers.userAgent": {
+    "stringValue": "curl/8.14.1"
+   },
+   "request.method": {
+    "stringValue": "GET"
+   },
+   "request.uri": {
+    "stringValue": "/work"
+   },
+   "response.headers.contentLength": {
+    "intValue": "7"
+   },
+   "response.headers.contentType": {
+    "stringValue": "text/html; charset=utf-8"
+   },
+   "response.status": {
+    "stringValue": "200"
+   }
+  },
+  "intrinsics": {
+   "category": {
+    "stringValue": "generic"
+   },
+   "duration": {
+    "doubleValue": 0.01682424545288086
+   },
+   "guid": {
+    "stringValue": "89ced87dece6dc75"
+   },
+   "name": {
+    "stringValue": "Function/__main__:work"
+   },
+   "nr.entryPoint": {
+    "boolValue": true
+   },
+   "priority": {
+    "doubleValue": 2.354621
+   },
+   "sampled": {
+    "boolValue": true
+   },
+   "timestamp": {
+    "intValue": "1797591437911"
+   },
+   "traceId": {
+    "stringValue": "b41328c4f87bf008594a6f8ccc52cad0"
+   },
+   "transaction.name": {
+    "stringValue": "WebTransaction/Function/__main__:work"
+   },
+   "transactionId": {
+    "stringValue": "b41328c4f87bf008"
+   },
+   "type": {
+    "stringValue": "Span"
+   }
+  },
+  "traceId": "b41328c4f87bf008594a6f8ccc52cad0",
+  "userAttributes": {
+   "order.id": {
+    "intValue": "7"
+   }
+  }
+ },
+ {
+  "intrinsics": {
+   "category": {
+    "stringValue": "generic"
+   },
+   "duration": {
+    "doubleValue": 0.015340805053710938
+   },
+   "guid": {
+    "stringValue": "aa83a8fbde25fecb"
+   },
+   "name": {
+    "stringValue": "string_value: \"Python/WSGI/Application\"\n"
+   },
+   "parentId": {
+    "stringValue": "89ced87dece6dc75"
+   },
+   "priority": {
+    "doubleValue": 2.354621
+   },
+   "sampled": {
+    "boolValue": true
+   },
+   "timestamp": {
+    "intValue": "1797591437911"
+   },
+   "traceId": {
+    "stringValue": "b41328c4f87bf008594a6f8ccc52cad0"
+   },
+   "transactionId": {
+    "stringValue": "b41328c4f87bf008"
+   },
+   "type": {
+    "stringValue": "Span"
+   }
+  },
+  "traceId": "b41328c4f87bf008594a6f8ccc52cad0"
+ },
+ {
+  "agentAttributes": {
+   "code.filepath": {
+    "stringValue": "<builtin>"
+   },
+   "code.function": {
+    "stringValue": "execute"
+   },
+   "code.namespace": {
+    "stringValue": "sqlite3.Connection"
+   },
+   "db.instance": {
+    "stringValue": ":memory:"
+   },
+   "db.operation": {
+    "stringValue": "create"
+   },
+   "db.statement": {
+    "stringValue": "create table users (id int)"
+   },
+   "db.system": {
+    "stringValue": "SQLite"
+   },
+   "peer.address": {
+    "stringValue": "e2b.local:Unknown"
+   },
+   "peer.hostname": {
+    "stringValue": "e2b.local"
+   },
+   "server.address": {
+    "stringValue": "e2b.local"
+   }
+  },
+  "intrinsics": {
+   "category": {
+    "stringValue": "string_value: \"datastore\"\n"
+   },
+   "component": {
+    "stringValue": "SQLite"
+   },
+   "duration": {
+    "doubleValue": 0.00020933151245117188
+   },
+   "guid": {
+    "stringValue": "16c4c44f917a9fde"
+   },
+   "name": {
+    "stringValue": "Datastore/operation/SQLite/create"
+   },
+   "parentId": {
+    "stringValue": "40b7603b00471e48"
+   },
+   "priority": {
+    "doubleValue": 2.354621
+   },
+   "sampled": {
+    "boolValue": true
+   },
+   "span.kind": {
+    "stringValue": "client"
+   },
+   "timestamp": {
+    "intValue": "1797591437917"
+   },
+   "traceId": {
+    "stringValue": "b41328c4f87bf008594a6f8ccc52cad0"
+   },
+   "transactionId": {
+    "stringValue": "b41328c4f87bf008"
+   },
+   "type": {
+    "stringValue": "Span"
+   }
+  },
+  "traceId": "b41328c4f87bf008594a6f8ccc52cad0"
+ },
+ {
+  "agentAttributes": {
+   "code.filepath": {
+    "stringValue": "<builtin>"
+   },
+   "code.function": {
+    "stringValue": "execute"
+   },
+   "code.namespace": {
+    "stringValue": "sqlite3.Connection"
+   },
+   "db.collection": {
+    "stringValue": "users"
+   },
+   "db.instance": {
+    "stringValue": ":memory:"
+   },
+   "db.operation": {
+    "stringValue": "select"
+   },
+   "db.statement": {
+    "stringValue": "select * from users where id = ?"
+   },
+   "db.system": {
+    "stringValue": "SQLite"
+   },
+   "peer.address": {
+    "stringValue": "e2b.local:Unknown"
+   },
+   "peer.hostname": {
+    "stringValue": "e2b.local"
+   },
+   "server.address": {
+    "stringValue": "e2b.local"
+   }
+  },
+  "intrinsics": {
+   "category": {
+    "stringValue": "string_value: \"datastore\"\n"
+   },
+   "component": {
+    "stringValue": "SQLite"
+   },
+   "duration": {
+    "doubleValue": 4.100799560546875e-05
+   },
+   "guid": {
+    "stringValue": "c3cad68cabaa30d9"
+   },
+   "name": {
+    "stringValue": "Datastore/statement/SQLite/users/select"
+   },
+   "parentId": {
+    "stringValue": "40b7603b00471e48"
+   },
+   "priority": {
+    "doubleValue": 2.354621
+   },
+   "sampled": {
+    "boolValue": true
+   },
+   "span.kind": {
+    "stringValue": "client"
+   },
+   "timestamp": {
+    "intValue": "1797591437917"
+   },
+   "traceId": {
+    "stringValue": "b41328c4f87bf008594a6f8ccc52cad0"
+   },
+   "transactionId": {
+    "stringValue": "b41328c4f87bf008"
+   },
+   "type": {
+    "stringValue": "Span"
+   }
+  },
+  "traceId": "b41328c4f87bf008594a6f8ccc52cad0"
+ },
+ {
+  "agentAttributes": {
+   "code.filepath": {
+    "stringValue": "/srv/app/venv/lib/python3.13/site-packages/requests/api.py"
+   },
+   "code.function": {
+    "stringValue": "request"
+   },
+   "code.lineno": {
+    "intValue": "24"
+   },
+   "code.namespace": {
+    "stringValue": "requests.api"
+   },
+   "http.statusCode": {
+    "intValue": "200"
+   },
+   "http.url": {
+    "stringValue": "http://127.0.0.1:5020/leaf"
+   }
+  },
+  "intrinsics": {
+   "category": {
+    "stringValue": "string_value: \"http\"\n"
+   },
+   "component": {
+    "stringValue": "requests"
+   },
+   "duration": {
+    "doubleValue": 0.008795022964477539
+   },
+   "guid": {
+    "stringValue": "77061ab2e6f241dc"
+   },
+   "name": {
+    "stringValue": "External/127.0.0.1:5020/requests/"
+   },
+   "parentId": {
+    "stringValue": "40b7603b00471e48"
+   },
+   "priority": {
+    "doubleValue": 2.354621
+   },
+   "sampled": {
+    "boolValue": true
+   },
+   "span.kind": {
+    "stringValue": "client"
+   },
+   "timestamp": {
+    "intValue": "1797591437917"
+   },
+   "traceId": {
+    "stringValue": "b41328c4f87bf008594a6f8ccc52cad0"
+   },
+   "transactionId": {
+    "stringValue": "b41328c4f87bf008"
+   },
+   "type": {
+    "stringValue": "Span"
+   }
+  },
+  "traceId": "b41328c4f87bf008594a6f8ccc52cad0"
+ },
+ {
+  "agentAttributes": {
+   "code.filepath": {
+    "stringValue": "/srv/app/venv/lib/python3.13/site-packages/flask/app.py"
+   },
+   "code.function": {
+    "stringValue": "wsgi_app"
+   },
+   "code.lineno": {
+    "intValue": "1479"
+   },
+   "code.namespace": {
+    "stringValue": "flask.app.Flask"
+   },
+   "http.statusCode": {
+    "intValue": "200"
+   },
+   "request.headers.accept": {
+    "stringValue": "*/*"
+   },
+   "request.headers.host": {
+    "stringValue": "127.0.0.1:5020"
+   },
+   "request.headers.userAgent": {
+    "stringValue": "python-requests/2.34.2"
+   },
+   "request.method": {
+    "stringValue": "GET"
+   },
+   "request.uri": {
+    "stringValue": "/leaf"
+   },
+   "response.headers.contentLength": {
+    "intValue": "4"
+   },
+   "response.headers.contentType": {
+    "stringValue": "text/html; charset=utf-8"
+   },
+   "response.status": {
+    "stringValue": "200"
+   }
+  },
+  "intrinsics": {
+   "category": {
+    "stringValue": "generic"
+   },
+   "duration": {
+    "doubleValue": 0.004067897796630859
+   },
+   "guid": {
+    "stringValue": "59b7cc8ff9f6c566"
+   },
+   "name": {
+    "stringValue": "Function/__main__:leaf"
+   },
+   "nr.entryPoint": {
+    "boolValue": true
+   },
+   "parentId": {
+    "stringValue": "7ccbf1bec82f7fa1"
+   },
+   "priority": {
+    "doubleValue": 2.066733
+   },
+   "sampled": {
+    "boolValue": true
+   },
+   "timestamp": {
+    "intValue": "1797591438153"
+   },
+   "traceId": {
+    "stringValue": "2a98e157b6e449d6f9c9205cba4dd0c0"
+   },
+   "transaction.name": {
+    "stringValue": "WebTransaction/Function/__main__:leaf"
+   },
+   "transactionId": {
+    "stringValue": "5acb69a4c24f2fee"
+   },
+   "type": {
+    "stringValue": "Span"
+   }
+  },
+  "traceId": "2a98e157b6e449d6f9c9205cba4dd0c0"
+ },
+ {
+  "intrinsics": {
+   "category": {
+    "stringValue": "generic"
+   },
+   "duration": {
+    "doubleValue": 0.0032472610473632812
+   },
+   "guid": {
+    "stringValue": "9e7ef1adefa2047b"
+   },
+   "name": {
+    "stringValue": "string_value: \"Python/WSGI/Application\"\n"
+   },
+   "parentId": {
+    "stringValue": "59b7cc8ff9f6c566"
+   },
+   "priority": {
+    "doubleValue": 2.066733
+   },
+   "sampled": {
+    "boolValue": true
+   },
+   "timestamp": {
+    "intValue": "1797591438154"
+   },
+   "traceId": {
+    "stringValue": "2a98e157b6e449d6f9c9205cba4dd0c0"
+   },
+   "transactionId": {
+    "stringValue": "5acb69a4c24f2fee"
+   },
+   "type": {
+    "stringValue": "Span"
+   }
+  },
+  "traceId": "2a98e157b6e449d6f9c9205cba4dd0c0"
+ },
+ {
+  "agentAttributes": {
+   "code.filepath": {
+    "stringValue": "/srv/app/venv/lib/python3.13/site-packages/flask/app.py"
+   },
+   "code.function": {
+    "stringValue": "wsgi_app"
+   },
+   "code.lineno": {
+    "intValue": "1479"
+   },
+   "code.namespace": {
+    "stringValue": "flask.app.Flask"
+   },
+   "http.statusCode": {
+    "intValue": "200"
+   },
+   "request.headers.accept": {
+    "stringValue": "*/*"
+   },
+   "request.headers.host": {
+    "stringValue": "localhost:5020"
+   },
+   "request.headers.userAgent": {
+    "stringValue": "curl/8.14.1"
+   },
+   "request.method": {
+    "stringValue": "GET"
+   },
+   "request.uri": {
+    "stringValue": "/work"
+   },
+   "response.headers.contentLength": {
+    "intValue": "7"
+   },
+   "response.headers.contentType": {
+    "stringValue": "text/html; charset=utf-8"
+   },
+   "response.status": {
+    "stringValue": "200"
+   }
+  },
+  "intrinsics": {
+   "category": {
+    "stringValue": "generic"
+   },
+   "duration": {
+    "doubleValue": 0.011045694351196289
+   },
+   "guid": {
+    "stringValue": "562a4a86dd03951e"
+   },
+   "name": {
+    "stringValue": "Function/__main__:work"
+   },
+   "nr.entryPoint": {
+    "boolValue": true
+   },
+   "priority": {
+    "doubleValue": 2.066733
+   },
+   "sampled": {
+    "boolValue": true
+   },
+   "timestamp": {
+    "intValue": "1797591438150"
+   },
+   "traceId": {
+    "stringValue": "2a98e157b6e449d6f9c9205cba4dd0c0"
+   },
+   "transaction.name": {
+    "stringValue": "WebTransaction/Function/__main__:work"
+   },
+   "transactionId": {
+    "stringValue": "2a98e157b6e449d6"
+   },
+   "type": {
+    "stringValue": "Span"
+   }
+  },
+  "traceId": "2a98e157b6e449d6f9c9205cba4dd0c0",
+  "userAttributes": {
+   "order.id": {
+    "intValue": "7"
+   }
+  }
+ },
+ {
+  "intrinsics": {
+   "category": {
+    "stringValue": "generic"
+   },
+   "duration": {
+    "doubleValue": 0.009838342666625977
+   },
+   "guid": {
+    "stringValue": "d2785d6cfbfb46fa"
+   },
+   "name": {
+    "stringValue": "string_value: \"Python/WSGI/Application\"\n"
+   },
+   "parentId": {
+    "stringValue": "562a4a86dd03951e"
+   },
+   "priority": {
+    "doubleValue": 2.066733
+   },
+   "sampled": {
+    "boolValue": true
+   },
+   "timestamp": {
+    "intValue": "1797591438150"
+   },
+   "traceId": {
+    "stringValue": "2a98e157b6e449d6f9c9205cba4dd0c0"
+   },
+   "transactionId": {
+    "stringValue": "2a98e157b6e449d6"
+   },
+   "type": {
+    "stringValue": "Span"
+   }
+  },
+  "traceId": "2a98e157b6e449d6f9c9205cba4dd0c0"
+ },
+ {
+  "agentAttributes": {
+   "code.filepath": {
+    "stringValue": "<builtin>"
+   },
+   "code.function": {
+    "stringValue": "execute"
+   },
+   "code.namespace": {
+    "stringValue": "sqlite3.Connection"
+   },
+   "db.instance": {
+    "stringValue": ":memory:"
+   },
+   "db.operation": {
+    "stringValue": "create"
+   },
+   "db.statement": {
+    "stringValue": "create table users (id int)"
+   },
+   "db.system": {
+    "stringValue": "SQLite"
+   },
+   "peer.address": {
+    "stringValue": "e2b.local:Unknown"
+   },
+   "peer.hostname": {
+    "stringValue": "e2b.local"
+   },
+   "server.address": {
+    "stringValue": "e2b.local"
+   }
+  },
+  "intrinsics": {
+   "category": {
+    "stringValue": "string_value: \"datastore\"\n"
+   },
+   "component": {
+    "stringValue": "SQLite"
+   },
+   "duration": {
+    "doubleValue": 0.00016927719116210938
+   },
+   "guid": {
+    "stringValue": "cea0fe07d6365461"
+   },
+   "name": {
+    "stringValue": "Datastore/operation/SQLite/create"
+   },
+   "parentId": {
+    "stringValue": "f39695852fba580b"
+   },
+   "priority": {
+    "doubleValue": 2.066733
+   },
+   "sampled": {
+    "boolValue": true
+   },
+   "span.kind": {
+    "stringValue": "client"
+   },
+   "timestamp": {
+    "intValue": "1797591438151"
+   },
+   "traceId": {
+    "stringValue": "2a98e157b6e449d6f9c9205cba4dd0c0"
+   },
+   "transactionId": {
+    "stringValue": "2a98e157b6e449d6"
+   },
+   "type": {
+    "stringValue": "Span"
+   }
+  },
+  "traceId": "2a98e157b6e449d6f9c9205cba4dd0c0"
+ },
+ {
+  "agentAttributes": {
+   "code.filepath": {
+    "stringValue": "<builtin>"
+   },
+   "code.function": {
+    "stringValue": "execute"
+   },
+   "code.namespace": {
+    "stringValue": "sqlite3.Connection"
+   },
+   "db.collection": {
+    "stringValue": "users"
+   },
+   "db.instance": {
+    "stringValue": ":memory:"
+   },
+   "db.operation": {
+    "stringValue": "select"
+   },
+   "db.statement": {
+    "stringValue": "select * from users where id = ?"
+   },
+   "db.system": {
+    "stringValue": "SQLite"
+   },
+   "peer.address": {
+    "stringValue": "e2b.local:Unknown"
+   },
+   "peer.hostname": {
+    "stringValue": "e2b.local"
+   },
+   "server.address": {
+    "stringValue": "e2b.local"
+   }
+  },
+  "intrinsics": {
+   "category": {
+    "stringValue": "string_value: \"datastore\"\n"
+   },
+   "component": {
+    "stringValue": "SQLite"
+   },
+   "duration": {
+    "doubleValue": 3.695487976074219e-05
+   },
+   "guid": {
+    "stringValue": "ed42fc01553acbef"
+   },
+   "name": {
+    "stringValue": "Datastore/statement/SQLite/users/select"
+   },
+   "parentId": {
+    "stringValue": "f39695852fba580b"
+   },
+   "priority": {
+    "doubleValue": 2.066733
+   },
+   "sampled": {
+    "boolValue": true
+   },
+   "span.kind": {
+    "stringValue": "client"
+   },
+   "timestamp": {
+    "intValue": "1797591438151"
+   },
+   "traceId": {
+    "stringValue": "2a98e157b6e449d6f9c9205cba4dd0c0"
+   },
+   "transactionId": {
+    "stringValue": "2a98e157b6e449d6"
+   },
+   "type": {
+    "stringValue": "Span"
+   }
+  },
+  "traceId": "2a98e157b6e449d6f9c9205cba4dd0c0"
+ },
+ {
+  "agentAttributes": {
+   "code.filepath": {
+    "stringValue": "/srv/app/venv/lib/python3.13/site-packages/requests/api.py"
+   },
+   "code.function": {
+    "stringValue": "request"
+   },
+   "code.lineno": {
+    "intValue": "24"
+   },
+   "code.namespace": {
+    "stringValue": "requests.api"
+   },
+   "http.statusCode": {
+    "intValue": "200"
+   },
+   "http.url": {
+    "stringValue": "http://127.0.0.1:5020/leaf"
+   }
+  },
+  "intrinsics": {
+   "category": {
+    "stringValue": "string_value: \"http\"\n"
+   },
+   "component": {
+    "stringValue": "requests"
+   },
+   "duration": {
+    "doubleValue": 0.008584260940551758
+   },
+   "guid": {
+    "stringValue": "7ccbf1bec82f7fa1"
+   },
+   "name": {
+    "stringValue": "External/127.0.0.1:5020/requests/"
+   },
+   "parentId": {
+    "stringValue": "f39695852fba580b"
+   },
+   "priority": {
+    "doubleValue": 2.066733
+   },
+   "sampled": {
+    "boolValue": true
+   },
+   "span.kind": {
+    "stringValue": "client"
+   },
+   "timestamp": {
+    "intValue": "1797591438151"
+   },
+   "traceId": {
+    "stringValue": "2a98e157b6e449d6f9c9205cba4dd0c0"
+   },
+   "transactionId": {
+    "stringValue": "2a98e157b6e449d6"
+   },
+   "type": {
+    "stringValue": "Span"
+   }
+  },
+  "traceId": "2a98e157b6e449d6f9c9205cba4dd0c0"
+ }
+]

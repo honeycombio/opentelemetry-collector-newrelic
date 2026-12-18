@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"net/url"
 
+	"go.opentelemetry.io/collector/config/configgrpc"
 	"go.opentelemetry.io/collector/config/confighttp"
 	"go.opentelemetry.io/collector/config/configoptional"
 )
@@ -39,6 +40,13 @@ type Config struct {
 	// settings above are not used. An empty endpoint picks New Relic's collector from each
 	// license key, as agents do.
 	Upstream configoptional.Optional[confighttp.ClientConfig] `mapstructure:"upstream"`
+
+	// Observer, when set, makes the receiver also serve New Relic's Infinite Tracing trace
+	// observer protocol over gRPC. Agents whose trace observer host points here stream every
+	// span to it, and the receiver converts the spans like the ones in span_event_data. Agents
+	// still connect over HTTP first, so the HTTP server above is needed as well, and the
+	// agent's run ID from that connect names the service.
+	Observer configoptional.Optional[configgrpc.ServerConfig] `mapstructure:"observer"`
 
 	// prevent unkeyed literal initialization
 	_ struct{}

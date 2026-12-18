@@ -1,0 +1,1351 @@
+[
+  "eyJhIjoicHktc3Bpa2UiLCJoIjoiZTJiLmxvY2FsIiwibCI6InB5dGhvbiIsInYiOiIxNC40LjAiLCJwIjo3MDE0Nn0",
+  1797347434.42421,
+  1797347434.4604871,
+  [
+    [
+      {
+        "name": "Supportability/Python/Collector/preconnect/Output/Bytes",
+        "scope": ""
+      },
+      [
+        1,
+        2,
+        2,
+        2,
+        2,
+        4
+      ]
+    ],
+    [
+      {
+        "name": "Supportability/Python/Collector/Output/Bytes",
+        "scope": ""
+      },
+      [
+        5,
+        19779,
+        19779,
+        2,
+        9060,
+        162958773
+      ]
+    ],
+    [
+      {
+        "name": "Supportability/Python/Collector/connect/Output/Bytes",
+        "scope": ""
+      },
+      [
+        1,
+        1628,
+        1628,
+        1628,
+        1628,
+        2650384
+      ]
+    ],
+    [
+      {
+        "name": "Supportability/Python/Collector/agent_settings/Output/Bytes",
+        "scope": ""
+      },
+      [
+        1,
+        9060,
+        9060,
+        9060,
+        9060,
+        82083600
+      ]
+    ],
+    [
+      {
+        "name": "Supportability/Python/Application/Registration/Duration",
+        "scope": ""
+      },
+      [
+        1,
+        0.043045997619628906,
+        0.043045997619628906,
+        0.043045997619628906,
+        0.043045997619628906,
+        0.0018529579110690975
+      ]
+    ],
+    [
+      {
+        "name": "Supportability/Python/Application/Registration/Attempts",
+        "scope": ""
+      },
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    ],
+    [
+      {
+        "name": "Supportability/Logging/Forwarding/Python/enabled",
+        "scope": ""
+      },
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    ],
+    [
+      {
+        "name": "Supportability/Logging/LocalDecorating/Python/disabled",
+        "scope": ""
+      },
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    ],
+    [
+      {
+        "name": "Supportability/Logging/Metrics/Python/enabled",
+        "scope": ""
+      },
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    ],
+    [
+      {
+        "name": "Supportability/Logging/Labels/Python/disabled",
+        "scope": ""
+      },
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    ],
+    [
+      {
+        "name": "Supportability/Python/FullGranularity/Root/default",
+        "scope": ""
+      },
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    ],
+    [
+      {
+        "name": "Supportability/Python/FullGranularity/RemoteParentSampled/default",
+        "scope": ""
+      },
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    ],
+    [
+      {
+        "name": "Supportability/Python/FullGranularity/RemoteParentNotSampled/default",
+        "scope": ""
+      },
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    ],
+    [
+      {
+        "name": "Supportability/Tracing/Python/OpenTelemetryBridge/disabled",
+        "scope": ""
+      },
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    ],
+    [
+      {
+        "name": "Apdex/Uri/hello",
+        "scope": ""
+      },
+      [
+        2,
+        0,
+        0,
+        0.5,
+        0.5,
+        0
+      ]
+    ],
+    [
+      {
+        "name": "Apdex",
+        "scope": ""
+      },
+      [
+        2,
+        0,
+        1,
+        0.5,
+        0.5,
+        0
+      ]
+    ],
+    [
+      {
+        "name": "Python/WSGI/Input/Bytes",
+        "scope": ""
+      },
+      [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    [
+      {
+        "name": "Python/WSGI/Input/Time",
+        "scope": ""
+      },
+      [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    [
+      {
+        "name": "Python/WSGI/Input/Calls/read",
+        "scope": ""
+      },
+      [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    [
+      {
+        "name": "Python/WSGI/Input/Calls/readline",
+        "scope": ""
+      },
+      [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    [
+      {
+        "name": "Python/WSGI/Input/Calls/readlines",
+        "scope": ""
+      },
+      [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    [
+      {
+        "name": "Python/WSGI/Output/Bytes",
+        "scope": ""
+      },
+      [
+        3,
+        6,
+        6,
+        2,
+        2,
+        12
+      ]
+    ],
+    [
+      {
+        "name": "Python/WSGI/Output/Time",
+        "scope": ""
+      },
+      [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    [
+      {
+        "name": "Python/WSGI/Output/Calls/yield",
+        "scope": ""
+      },
+      [
+        3,
+        3,
+        3,
+        1,
+        1,
+        3
+      ]
+    ],
+    [
+      {
+        "name": "Python/WSGI/Output/Calls/write",
+        "scope": ""
+      },
+      [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    [
+      {
+        "name": "Supportability/DistributedTrace/AcceptPayload/Ignored/Null",
+        "scope": ""
+      },
+      [
+        3,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    [
+      {
+        "name": "Supportability/api/DatastoreTrace",
+        "scope": ""
+      },
+      [
+        3,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    [
+      {
+        "name": "Supportability/api/ExternalTrace",
+        "scope": ""
+      },
+      [
+        3,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    [
+      {
+        "name": "Supportability/api/add_custom_attribute",
+        "scope": ""
+      },
+      [
+        3,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    [
+      {
+        "name": "HttpDispatcher",
+        "scope": ""
+      },
+      [
+        3,
+        0.025807619094848633,
+        0.025807619094848633,
+        0.008525609970092773,
+        0.008720874786376953,
+        0.000222032703561581
+      ]
+    ],
+    [
+      {
+        "name": "WebTransaction/Uri/hello",
+        "scope": ""
+      },
+      [
+        2,
+        0.017246484756469727,
+        0.0003247261047363281,
+        0.008525609970092773,
+        0.008720874786376953,
+        0.00014873968240181057
+      ]
+    ],
+    [
+      {
+        "name": "WebTransaction",
+        "scope": ""
+      },
+      [
+        3,
+        0.025807619094848633,
+        0.0004210472106933594,
+        0.008525609970092773,
+        0.008720874786376953,
+        0.000222032703561581
+      ]
+    ],
+    [
+      {
+        "name": "WebTransactionTotalTime/Uri/hello",
+        "scope": ""
+      },
+      [
+        2,
+        0.017246484756469727,
+        0.017246484756469727,
+        0.008525609970092773,
+        0.008720874786376953,
+        0.00014873968240181057
+      ]
+    ],
+    [
+      {
+        "name": "WebTransactionTotalTime",
+        "scope": ""
+      },
+      [
+        3,
+        0.025807619094848633,
+        0.025807619094848633,
+        0.008525609970092773,
+        0.008720874786376953,
+        0.000222032703561581
+      ]
+    ],
+    [
+      {
+        "name": "DurationByCaller/Unknown/Unknown/Unknown/Unknown/all",
+        "scope": ""
+      },
+      [
+        3,
+        0.025807619094848633,
+        0.025807619094848633,
+        0.008525609970092773,
+        0.008720874786376953,
+        0.000222032703561581
+      ]
+    ],
+    [
+      {
+        "name": "DurationByCaller/Unknown/Unknown/Unknown/Unknown/allWeb",
+        "scope": ""
+      },
+      [
+        3,
+        0.025807619094848633,
+        0.025807619094848633,
+        0.008525609970092773,
+        0.008720874786376953,
+        0.000222032703561581
+      ]
+    ],
+    [
+      {
+        "name": "Python/WSGI/Application",
+        "scope": ""
+      },
+      [
+        3,
+        0.02534317970275879,
+        0.00010943412780761719,
+        0.00838327407836914,
+        0.008506298065185547,
+        0.00021409987181186807
+      ]
+    ],
+    [
+      {
+        "name": "Python/WSGI/Application",
+        "scope": "WebTransaction/Uri/hello"
+      },
+      [
+        2,
+        0.016889572143554688,
+        0.00008082389831542969,
+        0.00838327407836914,
+        0.008506298065185547,
+        0.00014263639104683534
+      ]
+    ],
+    [
+      {
+        "name": "Function/__main__:handler",
+        "scope": ""
+      },
+      [
+        3,
+        0.025233745574951172,
+        0.00061798095703125,
+        0.008344888687133789,
+        0.008463859558105469,
+        0.00021225466582563968
+      ]
+    ],
+    [
+      {
+        "name": "Function/__main__:handler",
+        "scope": "WebTransaction/Uri/hello"
+      },
+      [
+        2,
+        0.016808748245239258,
+        0.00039458274841308594,
+        0.008344888687133789,
+        0.008463859558105469,
+        0.0001412740858199868
+      ]
+    ],
+    [
+      {
+        "name": "Datastore/statement/Postgres/users/select",
+        "scope": "WebTransaction/Uri/hello"
+      },
+      [
+        2,
+        0.010217905044555664,
+        0.010217905044555664,
+        0.0051038265228271484,
+        0.005114078521728516,
+        0.00005220284430151878
+      ]
+    ],
+    [
+      {
+        "name": "Datastore/all",
+        "scope": ""
+      },
+      [
+        3,
+        0.015309810638427734,
+        0.015309810638427734,
+        0.00509190559387207,
+        0.005114078521728516,
+        0.00007813034687842446
+      ]
+    ],
+    [
+      {
+        "name": "Datastore/Postgres/all",
+        "scope": ""
+      },
+      [
+        3,
+        0.015309810638427734,
+        0.015309810638427734,
+        0.00509190559387207,
+        0.005114078521728516,
+        0.00007813034687842446
+      ]
+    ],
+    [
+      {
+        "name": "Datastore/allWeb",
+        "scope": ""
+      },
+      [
+        3,
+        0.015309810638427734,
+        0.015309810638427734,
+        0.00509190559387207,
+        0.005114078521728516,
+        0.00007813034687842446
+      ]
+    ],
+    [
+      {
+        "name": "Datastore/Postgres/allWeb",
+        "scope": ""
+      },
+      [
+        3,
+        0.015309810638427734,
+        0.015309810638427734,
+        0.00509190559387207,
+        0.005114078521728516,
+        0.00007813034687842446
+      ]
+    ],
+    [
+      {
+        "name": "Datastore/operation/Postgres/select",
+        "scope": ""
+      },
+      [
+        3,
+        0.015309810638427734,
+        0.015309810638427734,
+        0.00509190559387207,
+        0.005114078521728516,
+        0.00007813034687842446
+      ]
+    ],
+    [
+      {
+        "name": "Datastore/statement/Postgres/users/select",
+        "scope": ""
+      },
+      [
+        3,
+        0.015309810638427734,
+        0.015309810638427734,
+        0.00509190559387207,
+        0.005114078521728516,
+        0.00007813034687842446
+      ]
+    ],
+    [
+      {
+        "name": "External/all",
+        "scope": ""
+      },
+      [
+        3,
+        0.009305953979492188,
+        0.009305953979492188,
+        0.0030961036682128906,
+        0.0031096935272216797,
+        0.000028867023843304196
+      ]
+    ],
+    [
+      {
+        "name": "External/allWeb",
+        "scope": ""
+      },
+      [
+        3,
+        0.009305953979492188,
+        0.009305953979492188,
+        0.0030961036682128906,
+        0.0031096935272216797,
+        0.000028867023843304196
+      ]
+    ],
+    [
+      {
+        "name": "External/downstream.local/all",
+        "scope": ""
+      },
+      [
+        3,
+        0.009305953979492188,
+        0.009305953979492188,
+        0.0030961036682128906,
+        0.0031096935272216797,
+        0.000028867023843304196
+      ]
+    ],
+    [
+      {
+        "name": "External/downstream.local/requests/GET",
+        "scope": ""
+      },
+      [
+        3,
+        0.009305953979492188,
+        0.009305953979492188,
+        0.0030961036682128906,
+        0.0031096935272216797,
+        0.000028867023843304196
+      ]
+    ],
+    [
+      {
+        "name": "External/downstream.local/requests/GET",
+        "scope": "WebTransaction/Uri/hello"
+      },
+      [
+        2,
+        0.006196260452270508,
+        0.006196260452270508,
+        0.0030961036682128906,
+        0.003100156784057617,
+        0.000019196830010059784
+      ]
+    ],
+    [
+      {
+        "name": "Python/WSGI/Response",
+        "scope": ""
+      },
+      [
+        3,
+        0.00002956390380859375,
+        0.00002956390380859375,
+        0.0000073909759521484375,
+        0.000012159347534179688,
+        3.027480488526635E-10
+      ]
+    ],
+    [
+      {
+        "name": "Python/WSGI/Response",
+        "scope": "WebTransaction/Uri/hello"
+      },
+      [
+        2,
+        0.000022172927856445312,
+        0.000022172927856445312,
+        0.000010013580322265625,
+        0.000012159347534179688,
+        2.48121523327427E-10
+      ]
+    ],
+    [
+      {
+        "name": "Python/WSGI/Finalize",
+        "scope": ""
+      },
+      [
+        3,
+        0.000013828277587890625,
+        0.000013828277587890625,
+        0.000003814697265625,
+        0.0000054836273193359375,
+        6.514255801448599E-11
+      ]
+    ],
+    [
+      {
+        "name": "Python/WSGI/Finalize",
+        "scope": "WebTransaction/Uri/hello"
+      },
+      [
+        2,
+        0.000010013580322265625,
+        0.000010013580322265625,
+        0.0000045299530029296875,
+        0.0000054836273193359375,
+        5.0590642786119133E-11
+      ]
+    ],
+    [
+      {
+        "name": "Supportability/Python/RecordTransaction/Calls/record",
+        "scope": ""
+      },
+      [
+        3,
+        0.0009922981262207031,
+        0.0009922981262207031,
+        0.0002911090850830078,
+        0.0004019737243652344,
+        3.3585718028916745E-7
+      ]
+    ],
+    [
+      {
+        "name": "Apdex/Uri/fail",
+        "scope": ""
+      },
+      [
+        0,
+        0,
+        1,
+        0.5,
+        0.5,
+        0
+      ]
+    ],
+    [
+      {
+        "name": "Supportability/api/notice_error",
+        "scope": ""
+      },
+      [
+        1,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    [
+      {
+        "name": "WebTransaction/Uri/fail",
+        "scope": ""
+      },
+      [
+        1,
+        0.008561134338378906,
+        0.00009632110595703125,
+        0.008561134338378906,
+        0.008561134338378906,
+        0.00007329302115977043
+      ]
+    ],
+    [
+      {
+        "name": "WebTransactionTotalTime/Uri/fail",
+        "scope": ""
+      },
+      [
+        1,
+        0.008561134338378906,
+        0.008561134338378906,
+        0.008561134338378906,
+        0.008561134338378906,
+        0.00007329302115977043
+      ]
+    ],
+    [
+      {
+        "name": "ErrorsByCaller/Unknown/Unknown/Unknown/Unknown/all",
+        "scope": ""
+      },
+      [
+        1,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    [
+      {
+        "name": "ErrorsByCaller/Unknown/Unknown/Unknown/Unknown/allWeb",
+        "scope": ""
+      },
+      [
+        1,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    [
+      {
+        "name": "Errors/all",
+        "scope": ""
+      },
+      [
+        1,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    [
+      {
+        "name": "Errors/WebTransaction/Uri/fail",
+        "scope": ""
+      },
+      [
+        1,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    [
+      {
+        "name": "Errors/allWeb",
+        "scope": ""
+      },
+      [
+        1,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    [
+      {
+        "name": "Python/WSGI/Application",
+        "scope": "WebTransaction/Uri/fail"
+      },
+      [
+        1,
+        0.008453607559204102,
+        0.0000286102294921875,
+        0.008453607559204102,
+        0.008453607559204102,
+        0.00007146348076503273
+      ]
+    ],
+    [
+      {
+        "name": "Function/__main__:handler",
+        "scope": "WebTransaction/Uri/fail"
+      },
+      [
+        1,
+        0.008424997329711914,
+        0.00022339820861816406,
+        0.008424997329711914,
+        0.008424997329711914,
+        0.00007098058000565288
+      ]
+    ],
+    [
+      {
+        "name": "Datastore/statement/Postgres/users/select",
+        "scope": "WebTransaction/Uri/fail"
+      },
+      [
+        1,
+        0.00509190559387207,
+        0.00509190559387207,
+        0.00509190559387207,
+        0.00509190559387207,
+        0.00002592750257690568
+      ]
+    ],
+    [
+      {
+        "name": "External/downstream.local/requests/GET",
+        "scope": "WebTransaction/Uri/fail"
+      },
+      [
+        1,
+        0.0031096935272216797,
+        0.0031096935272216797,
+        0.0031096935272216797,
+        0.0031096935272216797,
+        0.000009670193833244412
+      ]
+    ],
+    [
+      {
+        "name": "Python/WSGI/Response",
+        "scope": "WebTransaction/Uri/fail"
+      },
+      [
+        1,
+        0.0000073909759521484375,
+        0.0000073909759521484375,
+        0.0000073909759521484375,
+        0.0000073909759521484375,
+        5.46265255252365E-11
+      ]
+    ],
+    [
+      {
+        "name": "Python/WSGI/Finalize",
+        "scope": "WebTransaction/Uri/fail"
+      },
+      [
+        1,
+        0.000003814697265625,
+        0.000003814697265625,
+        0.000003814697265625,
+        0.000003814697265625,
+        1.4551915228366852E-11
+      ]
+    ],
+    [
+      {
+        "name": "Supportability/Python/Collector/update_loaded_modules/Output/Bytes",
+        "scope": ""
+      },
+      [
+        1,
+        248,
+        248,
+        248,
+        248,
+        61504
+      ]
+    ],
+    [
+      {
+        "name": "Supportability/Python/Harvest/Calls/flexible",
+        "scope": ""
+      },
+      [
+        1,
+        0.006415128707885742,
+        0.006415128707885742,
+        0.006415128707885742,
+        0.006415128707885742,
+        0.00004115387633873979
+      ]
+    ],
+    [
+      {
+        "name": "CPU/User Time",
+        "scope": ""
+      },
+      [
+        1,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    [
+      {
+        "name": "CPU/User/Utilization",
+        "scope": ""
+      },
+      [
+        1,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    [
+      {
+        "name": "CPU/System Time",
+        "scope": ""
+      },
+      [
+        1,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    [
+      {
+        "name": "CPU/System/Utilization",
+        "scope": ""
+      },
+      [
+        1,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    [
+      {
+        "name": "CPU/Total Time",
+        "scope": ""
+      },
+      [
+        1,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    [
+      {
+        "name": "CPU/Total/Utilization",
+        "scope": ""
+      },
+      [
+        1,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    [
+      {
+        "name": "Memory/Physical",
+        "scope": ""
+      },
+      [
+        1,
+        35.3671875,
+        35.3671875,
+        35.3671875,
+        35.3671875,
+        1250.8379516601562
+      ]
+    ],
+    [
+      {
+        "name": "Memory/Physical/Utilization",
+        "scope": ""
+      },
+      [
+        1,
+        0.002209373659405065,
+        0.002209373659405065,
+        0.002209373659405065,
+        0.002209373659405065,
+        0.000004881331966872928
+      ]
+    ],
+    [
+      {
+        "name": "Memory/Physical/70146",
+        "scope": ""
+      },
+      [
+        1,
+        35.3671875,
+        35.3671875,
+        35.3671875,
+        35.3671875,
+        1250.8379516601562
+      ]
+    ],
+    [
+      {
+        "name": "Memory/Physical/Utilization/70146",
+        "scope": ""
+      },
+      [
+        1,
+        0.002209373659405065,
+        0.002209373659405065,
+        0.002209373659405065,
+        0.002209373659405065,
+        0.000004881331966872928
+      ]
+    ],
+    [
+      {
+        "name": "Instance/Available",
+        "scope": ""
+      },
+      [
+        1,
+        0.7385989522200911,
+        0.7385989522200911,
+        0.7385989522200911,
+        0.7385989522200911,
+        0.5455284122206164
+      ]
+    ],
+    [
+      {
+        "name": "Instance/Used",
+        "scope": ""
+      },
+      [
+        1,
+        0.48976748202858433,
+        0.48976748202858433,
+        0.48976748202858433,
+        0.48976748202858433,
+        0.23987218645261968
+      ]
+    ],
+    [
+      {
+        "name": "Instance/Busy",
+        "scope": ""
+      },
+      [
+        1,
+        0.6631034075480805,
+        0.6631034075480805,
+        0.6631034075480805,
+        0.6631034075480805,
+        0.43970612910187573
+      ]
+    ],
+    [
+      {
+        "name": "Instance/Reporting",
+        "scope": ""
+      },
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    [
+      {
+        "name": "Supportability/Python/Uninstrumented",
+        "scope": ""
+      },
+      [
+        1,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    [
+      {
+        "name": "Supportability/Uninstrumented/asyncio.runners",
+        "scope": ""
+      },
+      [
+        1,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    [
+      {
+        "name": "Supportability/Python/Collector/span_event_data/Output/Bytes",
+        "scope": ""
+      },
+      [
+        1,
+        8841,
+        8841,
+        8841,
+        8841,
+        78163281
+      ]
+    ],
+    [
+      {
+        "name": "Supportability/SpanEvent/TotalEventsSeen",
+        "scope": ""
+      },
+      [
+        21,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    [
+      {
+        "name": "Supportability/SpanEvent/TotalEventsSent",
+        "scope": ""
+      },
+      [
+        21,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    [
+      {
+        "name": "Supportability/Logging/Forwarding/Seen",
+        "scope": ""
+      },
+      [
+        0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    [
+      {
+        "name": "Supportability/Logging/Forwarding/Sent",
+        "scope": ""
+      },
+      [
+        0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    [
+      {
+        "name": "Logging/Forwarding/Dropped",
+        "scope": ""
+      },
+      [
+        0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ]
+  ]
+]

@@ -1,0 +1,468 @@
+[
+  "eyJhIjoicHktc3Bpa2UiLCJoIjoiZTJiLmxvY2FsIiwibCI6InB5dGhvbiIsInYiOiIxNC40LjAiLCJwIjozMjEwNX0",
+  {
+    "reservoir_size": 2000,
+    "events_seen": 21
+  },
+  [
+    [
+      {
+        "transactionId": "9f31fac8a34d610f",
+        "traceId": "9f31fac8a34d610f465e8769aa9a490a",
+        "sampled": true,
+        "priority": 2.610089,
+        "transaction.name": "WebTransaction/Uri/hello",
+        "nr.entryPoint": true,
+        "type": "Span",
+        "name": "Uri/hello",
+        "guid": "528da2d770da467b",
+        "timestamp": 1797346237181,
+        "duration": 0.008843660354614258,
+        "category": "generic"
+      },
+      {
+        "user.id": 7
+      },
+      {
+        "request.headers.host": "localhost",
+        "request.method": "GET",
+        "request.uri": "/hello",
+        "response.headers.contentType": "text/plain",
+        "response.status": "200",
+        "http.statusCode": 200,
+        "code.filepath": "app.py",
+        "code.function": "handler",
+        "code.lineno": 9,
+        "code.namespace": "__main__"
+      }
+    ],
+    [
+      {
+        "transactionId": "9f31fac8a34d610f",
+        "traceId": "9f31fac8a34d610f465e8769aa9a490a",
+        "sampled": true,
+        "priority": 2.610089,
+        "name": "Python/WSGI/Application",
+        "type": "Span",
+        "guid": "dcc60bfcb820672a",
+        "timestamp": 1797346237181,
+        "duration": 0.008534669876098633,
+        "category": "generic",
+        "parentId": "528da2d770da467b"
+      },
+      {},
+      {}
+    ],
+    [
+      {
+        "transactionId": "9f31fac8a34d610f",
+        "traceId": "9f31fac8a34d610f465e8769aa9a490a",
+        "sampled": true,
+        "priority": 2.610089,
+        "name": "Function/__main__:handler",
+        "type": "Span",
+        "guid": "f443ae70e8518e41",
+        "timestamp": 1797346237181,
+        "duration": 0.008484840393066406,
+        "category": "generic",
+        "parentId": "dcc60bfcb820672a"
+      },
+      {},
+      {
+        "code.filepath": "app.py",
+        "code.function": "handler",
+        "code.lineno": 9,
+        "code.namespace": "__main__"
+      }
+    ],
+    [
+      {
+        "transactionId": "9f31fac8a34d610f",
+        "traceId": "9f31fac8a34d610f465e8769aa9a490a",
+        "sampled": true,
+        "priority": 2.610089,
+        "category": "datastore",
+        "span.kind": "client",
+        "component": "Postgres",
+        "type": "Span",
+        "name": "Datastore/statement/Postgres/users/select",
+        "guid": "209db45451c2e5ec",
+        "timestamp": 1797346237181,
+        "duration": 0.005117177963256836,
+        "parentId": "f443ae70e8518e41"
+      },
+      {},
+      {
+        "db.system": "Postgres",
+        "db.operation": "select",
+        "db.collection": "users",
+        "peer.hostname": "Unknown",
+        "server.address": "Unknown",
+        "peer.address": "Unknown:Unknown"
+      }
+    ],
+    [
+      {
+        "transactionId": "9f31fac8a34d610f",
+        "traceId": "9f31fac8a34d610f465e8769aa9a490a",
+        "sampled": true,
+        "priority": 2.610089,
+        "category": "http",
+        "span.kind": "client",
+        "component": "requests",
+        "http.method": "GET",
+        "type": "Span",
+        "name": "External/downstream.local/requests/GET",
+        "guid": "109cff15b2248a97",
+        "timestamp": 1797346237186,
+        "duration": 0.003101825714111328,
+        "parentId": "f443ae70e8518e41"
+      },
+      {},
+      {
+        "http.url": "http://downstream.local/api"
+      }
+    ],
+    [
+      {
+        "transactionId": "9f31fac8a34d610f",
+        "traceId": "9f31fac8a34d610f465e8769aa9a490a",
+        "sampled": true,
+        "priority": 2.610089,
+        "name": "Python/WSGI/Response",
+        "type": "Span",
+        "guid": "082b0cfc6749b2ef",
+        "timestamp": 1797346237189,
+        "duration": 0.000016450881958007812,
+        "category": "generic",
+        "parentId": "528da2d770da467b"
+      },
+      {},
+      {}
+    ],
+    [
+      {
+        "transactionId": "9f31fac8a34d610f",
+        "traceId": "9f31fac8a34d610f465e8769aa9a490a",
+        "sampled": true,
+        "priority": 2.610089,
+        "name": "Python/WSGI/Finalize",
+        "type": "Span",
+        "guid": "f1909d217dd2a1f5",
+        "timestamp": 1797346237189,
+        "duration": 0.0000095367431640625,
+        "category": "generic",
+        "parentId": "528da2d770da467b"
+      },
+      {},
+      {}
+    ],
+    [
+      {
+        "transactionId": "45f3cf3707e50702",
+        "traceId": "45f3cf3707e507025f14758c475f2a3d",
+        "sampled": true,
+        "priority": 2.375266,
+        "transaction.name": "WebTransaction/Uri/hello",
+        "nr.entryPoint": true,
+        "type": "Span",
+        "name": "Uri/hello",
+        "guid": "f3840161559c4b2c",
+        "timestamp": 1797346237190,
+        "duration": 0.00858616828918457,
+        "category": "generic"
+      },
+      {
+        "user.id": 7
+      },
+      {
+        "request.headers.host": "localhost",
+        "request.method": "GET",
+        "request.uri": "/hello",
+        "response.headers.contentType": "text/plain",
+        "response.status": "200",
+        "http.statusCode": 200,
+        "code.filepath": "app.py",
+        "code.function": "handler",
+        "code.lineno": 9,
+        "code.namespace": "__main__"
+      }
+    ],
+    [
+      {
+        "transactionId": "45f3cf3707e50702",
+        "traceId": "45f3cf3707e507025f14758c475f2a3d",
+        "sampled": true,
+        "priority": 2.375266,
+        "name": "Python/WSGI/Application",
+        "type": "Span",
+        "guid": "99d88fe8a0d80b72",
+        "timestamp": 1797346237190,
+        "duration": 0.008438825607299805,
+        "category": "generic",
+        "parentId": "f3840161559c4b2c"
+      },
+      {},
+      {}
+    ],
+    [
+      {
+        "transactionId": "45f3cf3707e50702",
+        "traceId": "45f3cf3707e507025f14758c475f2a3d",
+        "sampled": true,
+        "priority": 2.375266,
+        "name": "Function/__main__:handler",
+        "type": "Span",
+        "guid": "dc5e0e1f43e7befb",
+        "timestamp": 1797346237190,
+        "duration": 0.008402585983276367,
+        "category": "generic",
+        "parentId": "99d88fe8a0d80b72"
+      },
+      {},
+      {
+        "code.filepath": "app.py",
+        "code.function": "handler",
+        "code.lineno": 9,
+        "code.namespace": "__main__"
+      }
+    ],
+    [
+      {
+        "transactionId": "45f3cf3707e50702",
+        "traceId": "45f3cf3707e507025f14758c475f2a3d",
+        "sampled": true,
+        "priority": 2.375266,
+        "category": "datastore",
+        "span.kind": "client",
+        "component": "Postgres",
+        "type": "Span",
+        "name": "Datastore/statement/Postgres/users/select",
+        "guid": "a6844db47c153b4e",
+        "timestamp": 1797346237190,
+        "duration": 0.005118370056152344,
+        "parentId": "dc5e0e1f43e7befb"
+      },
+      {},
+      {
+        "db.system": "Postgres",
+        "db.operation": "select",
+        "db.collection": "users",
+        "peer.hostname": "Unknown",
+        "server.address": "Unknown",
+        "peer.address": "Unknown:Unknown"
+      }
+    ],
+    [
+      {
+        "transactionId": "45f3cf3707e50702",
+        "traceId": "45f3cf3707e507025f14758c475f2a3d",
+        "sampled": true,
+        "priority": 2.375266,
+        "category": "http",
+        "span.kind": "client",
+        "component": "requests",
+        "http.method": "GET",
+        "type": "Span",
+        "name": "External/downstream.local/requests/GET",
+        "guid": "289e673cf6a01d15",
+        "timestamp": 1797346237196,
+        "duration": 0.003096342086791992,
+        "parentId": "dc5e0e1f43e7befb"
+      },
+      {},
+      {
+        "http.url": "http://downstream.local/api"
+      }
+    ],
+    [
+      {
+        "transactionId": "45f3cf3707e50702",
+        "traceId": "45f3cf3707e507025f14758c475f2a3d",
+        "sampled": true,
+        "priority": 2.375266,
+        "name": "Python/WSGI/Response",
+        "type": "Span",
+        "guid": "e033670b6268238c",
+        "timestamp": 1797346237199,
+        "duration": 0.0000095367431640625,
+        "category": "generic",
+        "parentId": "f3840161559c4b2c"
+      },
+      {},
+      {}
+    ],
+    [
+      {
+        "transactionId": "45f3cf3707e50702",
+        "traceId": "45f3cf3707e507025f14758c475f2a3d",
+        "sampled": true,
+        "priority": 2.375266,
+        "name": "Python/WSGI/Finalize",
+        "type": "Span",
+        "guid": "63e67cffacee8e82",
+        "timestamp": 1797346237199,
+        "duration": 0.0000059604644775390625,
+        "category": "generic",
+        "parentId": "f3840161559c4b2c"
+      },
+      {},
+      {}
+    ],
+    [
+      {
+        "transactionId": "4ac4e3ae3fef64a2",
+        "traceId": "4ac4e3ae3fef64a261ba71a453a492a9",
+        "sampled": true,
+        "priority": 2.447011,
+        "transaction.name": "WebTransaction/Uri/fail",
+        "nr.entryPoint": true,
+        "type": "Span",
+        "name": "Uri/fail",
+        "guid": "71fcc70800f5c90d",
+        "timestamp": 1797346237200,
+        "duration": 0.008647918701171875,
+        "category": "generic"
+      },
+      {
+        "user.id": 7
+      },
+      {
+        "request.headers.host": "localhost",
+        "request.method": "GET",
+        "request.uri": "/fail",
+        "response.headers.contentType": "text/plain",
+        "response.status": "200",
+        "http.statusCode": 200,
+        "code.filepath": "app.py",
+        "code.function": "handler",
+        "code.lineno": 9,
+        "code.namespace": "__main__"
+      }
+    ],
+    [
+      {
+        "transactionId": "4ac4e3ae3fef64a2",
+        "traceId": "4ac4e3ae3fef64a261ba71a453a492a9",
+        "sampled": true,
+        "priority": 2.447011,
+        "name": "Python/WSGI/Application",
+        "type": "Span",
+        "guid": "e2dd3567159b63a6",
+        "timestamp": 1797346237200,
+        "duration": 0.008525371551513672,
+        "category": "generic",
+        "parentId": "71fcc70800f5c90d"
+      },
+      {},
+      {}
+    ],
+    [
+      {
+        "transactionId": "4ac4e3ae3fef64a2",
+        "traceId": "4ac4e3ae3fef64a261ba71a453a492a9",
+        "sampled": true,
+        "priority": 2.447011,
+        "name": "Function/__main__:handler",
+        "type": "Span",
+        "guid": "43862b3a06c8ac03",
+        "timestamp": 1797346237200,
+        "duration": 0.008491277694702148,
+        "category": "generic",
+        "parentId": "e2dd3567159b63a6"
+      },
+      {},
+      {
+        "code.filepath": "app.py",
+        "code.function": "handler",
+        "code.lineno": 9,
+        "code.namespace": "__main__",
+        "error.class": "builtins:ValueError",
+        "error.message": "boom",
+        "error.expected": false
+      }
+    ],
+    [
+      {
+        "transactionId": "4ac4e3ae3fef64a2",
+        "traceId": "4ac4e3ae3fef64a261ba71a453a492a9",
+        "sampled": true,
+        "priority": 2.447011,
+        "category": "datastore",
+        "span.kind": "client",
+        "component": "Postgres",
+        "type": "Span",
+        "name": "Datastore/statement/Postgres/users/select",
+        "guid": "76d943d080fca45d",
+        "timestamp": 1797346237200,
+        "duration": 0.005124568939208984,
+        "parentId": "43862b3a06c8ac03"
+      },
+      {},
+      {
+        "db.system": "Postgres",
+        "db.operation": "select",
+        "db.collection": "users",
+        "peer.hostname": "Unknown",
+        "server.address": "Unknown",
+        "peer.address": "Unknown:Unknown"
+      }
+    ],
+    [
+      {
+        "transactionId": "4ac4e3ae3fef64a2",
+        "traceId": "4ac4e3ae3fef64a261ba71a453a492a9",
+        "sampled": true,
+        "priority": 2.447011,
+        "category": "http",
+        "span.kind": "client",
+        "component": "requests",
+        "http.method": "GET",
+        "type": "Span",
+        "name": "External/downstream.local/requests/GET",
+        "guid": "5daff056c30cd47e",
+        "timestamp": 1797346237205,
+        "duration": 0.0030443668365478516,
+        "parentId": "43862b3a06c8ac03"
+      },
+      {},
+      {
+        "http.url": "http://downstream.local/api"
+      }
+    ],
+    [
+      {
+        "transactionId": "4ac4e3ae3fef64a2",
+        "traceId": "4ac4e3ae3fef64a261ba71a453a492a9",
+        "sampled": true,
+        "priority": 2.447011,
+        "name": "Python/WSGI/Response",
+        "type": "Span",
+        "guid": "018f1f6621c0e930",
+        "timestamp": 1797346237208,
+        "duration": 0.00000858306884765625,
+        "category": "generic",
+        "parentId": "71fcc70800f5c90d"
+      },
+      {},
+      {}
+    ],
+    [
+      {
+        "transactionId": "4ac4e3ae3fef64a2",
+        "traceId": "4ac4e3ae3fef64a261ba71a453a492a9",
+        "sampled": true,
+        "priority": 2.447011,
+        "name": "Python/WSGI/Finalize",
+        "type": "Span",
+        "guid": "f37cf15aeb76c598",
+        "timestamp": 1797346237208,
+        "duration": 0.0000045299530029296875,
+        "category": "generic",
+        "parentId": "71fcc70800f5c90d"
+      },
+      {},
+      {}
+    ]
+  ]
+]

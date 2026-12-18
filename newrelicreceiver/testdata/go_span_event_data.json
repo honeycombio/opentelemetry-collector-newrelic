@@ -1,0 +1,230 @@
+[
+  "eyJhIjoiZ28tc3Bpa2UiLCJoIjoiZTJiLmxvY2FsIiwibCI6ImdvIiwidiI6IjMuNDYuMCIsInAiOjMyMTQ0fQ",
+  {
+    "reservoir_size": 2000,
+    "events_seen": 9
+  },
+  [
+    [
+      {
+        "type": "Span",
+        "traceId": "964492fa67a0688a711b0c012163c0bb",
+        "guid": "8ecc74959765051a",
+        "parentId": "84d0f852cd4faab4",
+        "transactionId": "964492fa67a0688a",
+        "sampled": true,
+        "priority": 1.726009,
+        "timestamp": 1797346237434,
+        "duration": 0.005217622,
+        "name": "Datastore/statement/Postgres/users/SELECT",
+        "category": "datastore",
+        "component": "Postgres",
+        "span.kind": "client"
+      },
+      {},
+      {
+        "db.statement": "SELECT * FROM users WHERE id = $1",
+        "db.instance": "app",
+        "db.collection": "users"
+      }
+    ],
+    [
+      {
+        "type": "Span",
+        "traceId": "964492fa67a0688a711b0c012163c0bb",
+        "guid": "99ec5c7074173453",
+        "parentId": "84d0f852cd4faab4",
+        "transactionId": "964492fa67a0688a",
+        "sampled": true,
+        "priority": 1.726009,
+        "timestamp": 1797346237440,
+        "duration": 0.00337583,
+        "name": "External/downstream.local/http/GET",
+        "category": "http",
+        "component": "http",
+        "span.kind": "client"
+      },
+      {},
+      {
+        "http.url": "http://downstream.local/api",
+        "http.method": "GET"
+      }
+    ],
+    [
+      {
+        "type": "Span",
+        "traceId": "964492fa67a0688a711b0c012163c0bb",
+        "guid": "84d0f852cd4faab4",
+        "transactionId": "964492fa67a0688a",
+        "sampled": true,
+        "priority": 1.726009,
+        "timestamp": 1797346237434,
+        "duration": 0.008748937,
+        "name": "WebTransaction/Go/GET /hello",
+        "category": "generic",
+        "nr.entryPoint": true,
+        "transaction.name": "WebTransaction/Go/GET /hello"
+      },
+      {
+        "user.id": 0
+      },
+      {
+        "request.method": "GET",
+        "request.uri": "http://example.local/hello",
+        "request.headers.host": "example.local",
+        "code.lineno": 38,
+        "code.function": "main",
+        "code.namespace": "main",
+        "code.filepath": "/app/main.go"
+      }
+    ],
+    [
+      {
+        "type": "Span",
+        "traceId": "bbea2207e67842df37fe3095f1beee13",
+        "guid": "370076fd076f4c54",
+        "parentId": "e268912f2ae3365e",
+        "transactionId": "bbea2207e67842df",
+        "sampled": true,
+        "priority": 1.195961,
+        "timestamp": 1797346237443,
+        "duration": 0.005232874,
+        "name": "Datastore/statement/Postgres/users/SELECT",
+        "category": "datastore",
+        "component": "Postgres",
+        "span.kind": "client"
+      },
+      {},
+      {
+        "db.statement": "SELECT * FROM users WHERE id = $1",
+        "db.instance": "app",
+        "db.collection": "users"
+      }
+    ],
+    [
+      {
+        "type": "Span",
+        "traceId": "bbea2207e67842df37fe3095f1beee13",
+        "guid": "80f36b239d2d4dff",
+        "parentId": "e268912f2ae3365e",
+        "transactionId": "bbea2207e67842df",
+        "sampled": true,
+        "priority": 1.195961,
+        "timestamp": 1797346237448,
+        "duration": 0.003197858,
+        "name": "External/downstream.local/http/GET",
+        "category": "http",
+        "component": "http",
+        "span.kind": "client"
+      },
+      {},
+      {
+        "http.url": "http://downstream.local/api",
+        "http.method": "GET"
+      }
+    ],
+    [
+      {
+        "type": "Span",
+        "traceId": "bbea2207e67842df37fe3095f1beee13",
+        "guid": "e268912f2ae3365e",
+        "transactionId": "bbea2207e67842df",
+        "sampled": true,
+        "priority": 1.195961,
+        "timestamp": 1797346237443,
+        "duration": 0.008494713,
+        "name": "WebTransaction/Go/GET /hello",
+        "category": "generic",
+        "nr.entryPoint": true,
+        "transaction.name": "WebTransaction/Go/GET /hello"
+      },
+      {
+        "user.id": 1
+      },
+      {
+        "code.filepath": "/app/main.go",
+        "request.method": "GET",
+        "request.uri": "http://example.local/hello",
+        "request.headers.host": "example.local",
+        "code.lineno": 38,
+        "code.function": "main",
+        "code.namespace": "main"
+      }
+    ],
+    [
+      {
+        "type": "Span",
+        "traceId": "c23d3ce64b11c9ee348a7ea11a772727",
+        "guid": "b39617dc39d89396",
+        "parentId": "b5db91910d179052",
+        "transactionId": "c23d3ce64b11c9ee",
+        "sampled": true,
+        "priority": 1.227935,
+        "timestamp": 1797346237452,
+        "duration": 0.005344126,
+        "name": "Datastore/statement/Postgres/users/SELECT",
+        "category": "datastore",
+        "component": "Postgres",
+        "span.kind": "client"
+      },
+      {},
+      {
+        "db.statement": "SELECT * FROM users WHERE id = $1",
+        "db.instance": "app",
+        "db.collection": "users"
+      }
+    ],
+    [
+      {
+        "type": "Span",
+        "traceId": "c23d3ce64b11c9ee348a7ea11a772727",
+        "guid": "e9ed2218882a6c66",
+        "parentId": "b5db91910d179052",
+        "transactionId": "c23d3ce64b11c9ee",
+        "sampled": true,
+        "priority": 1.227935,
+        "timestamp": 1797346237457,
+        "duration": 0.003263656,
+        "name": "External/downstream.local/http/GET",
+        "category": "http",
+        "component": "http",
+        "span.kind": "client"
+      },
+      {},
+      {
+        "http.url": "http://downstream.local/api",
+        "http.method": "GET"
+      }
+    ],
+    [
+      {
+        "type": "Span",
+        "traceId": "c23d3ce64b11c9ee348a7ea11a772727",
+        "guid": "b5db91910d179052",
+        "transactionId": "c23d3ce64b11c9ee",
+        "sampled": true,
+        "priority": 1.227935,
+        "timestamp": 1797346237452,
+        "duration": 0.008683603,
+        "name": "WebTransaction/Go/GET /hello",
+        "category": "generic",
+        "nr.entryPoint": true,
+        "transaction.name": "WebTransaction/Go/GET /hello"
+      },
+      {
+        "user.id": 2
+      },
+      {
+        "code.namespace": "main",
+        "request.method": "GET",
+        "code.lineno": 38,
+        "error.message": "boom",
+        "code.filepath": "/app/main.go",
+        "request.uri": "http://example.local/hello",
+        "request.headers.host": "example.local",
+        "code.function": "main",
+        "error.class": "*errors.errorString"
+      }
+    ]
+  ]
+]

@@ -1,0 +1,11 @@
+newrelic:
+newrelic/custom:
+  endpoint: 0.0.0.0:443
+  redirect_host: collector.example.com
+  account_id: "12345"
+  trusted_account_key: "12345"
+  primary_application_id: "67890"
+  sampling_target: 100
+newrelic/passthrough:
+  upstream:
+    endpoint: https://collector.eu01.nr-data.net

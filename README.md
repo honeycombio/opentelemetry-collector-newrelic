@@ -28,10 +28,15 @@ See the [receiver README](newrelicreceiver/README.md) for its configuration.
 | `make test` | Run the unit tests |
 | `make build` | Build a development collector into `otelcol-dev/` with the Collector Builder |
 | `make run` | Build and run it with [`config.yaml`](config.yaml); set `NR_TLS_CERT` and `NR_TLS_KEY` to a certificate the agents trust |
-| `make generate` | Regenerate the `metadata.yaml` files with mdatagen |
+| `make generate` | Regenerate the files mdatagen makes from each `metadata.yaml` |
 
 The components target OpenTelemetry Collector v0.167.0.
 
 ## License
 
 Apache-2.0. See [LICENSE](LICENSE).
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for how we work, [RELEASING.md](RELEASING.md) for releases,
+and [AGENTS.md](AGENTS.md) for guidance for coding agents.

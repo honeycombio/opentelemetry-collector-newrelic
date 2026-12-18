@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: newrelicreceiver/go.mod
+          cache-dependency-path: newrelicreceiver/go.sum
+      - name: gofmt and vet
+        working-directory: newrelicreceiver
+        run: |
+          gofmt -l . | tee /dev/stderr | test -z "$(cat)"
+          go vet ./...
+      - name: test
+        run: make test
+
+  generate-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: newrelicreceiver/go.mod
+          cache-dependency-path: newrelicreceiver/go.sum
+      - name: mdatagen and check for drift
+        run: |
+          make generate
+          git diff --exit-code
+
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: newrelicreceiver/go.mod
+          cache-dependency-path: newrelicreceiver/go.sum
+      - name: build a collector with the Collector Builder
+        run: |
+          make build
+          ./otelcol-dev/otelcol-dev components | grep -q 'name: newrelic'

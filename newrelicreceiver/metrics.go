@@ -128,7 +128,7 @@ func metricDataToMetrics(info runInfo, startSec, endSec float64, entries []json.
 	for _, key := range externalOrder {
 		host, method, _ := strings.Cut(key, "\x00")
 		attrs := b.histogram("http.client.request.duration", "Duration of HTTP client requests.", "s", external[key])
-		attrs.PutStr("server.address", host)
+		putHostPort(attrs, host)
 		attrs.PutStr("http.request.method", method)
 	}
 	return md, dropped

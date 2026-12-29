@@ -138,3 +138,22 @@ func TestGoAgentHeapIsNotProcessMemory(t *testing.T) {
 	pyMetrics, _ := metricDataToMetrics(runInfo{Language: "python"}, 0, 60, entries)
 	assert.Equal(t, 1, pyMetrics.DataPointCount())
 }
+
+func TestExternalMetricHostPort(t *testing.T) {
+	entries := []json.RawMessage{
+		json.RawMessage(`[{"name":"External/api.internal:8080/requests/GET"},[3,0.03,0.03,0.01,0.01,0.0003]]`),
+		json.RawMessage(`[{"name":"External/api.internal/requests/POST"},[1,0.01,0.01,0.01,0.01,0.0001]]`),
+	}
+	metrics := metricsByName(metricDataToMetrics(runInfo{Language: "python"}, 0, 60, entries))
+	dps := metrics["http.client.request.duration"].Histogram().DataPoints()
+	require.Equal(t, 2, dps.Len())
+	assert.Equal(t, map[string]any{
+		"server.address":      "api.internal",
+		"server.port":         int64(8080),
+		"http.request.method": "GET",
+	}, dps.At(0).Attributes().AsRaw())
+	assert.Equal(t, map[string]any{
+		"server.address":      "api.internal",
+		"http.request.method": "POST",
+	}, dps.At(1).Attributes().AsRaw())
+}

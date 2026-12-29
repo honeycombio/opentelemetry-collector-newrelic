@@ -168,21 +168,23 @@ func datastoreSpanName(attrs pcommon.Map, nrName string) string {
 // httpClientSpanName fills HTTP client attributes from the URL and from a New Relic external
 // metric name, such as External/example.com/http/GET, and returns the request method.
 func httpClientSpanName(attrs pcommon.Map, nrName string) string {
+	var urlScheme string
 	if full, ok := attrs.Get("url.full"); ok {
 		if u, err := url.Parse(full.Str()); err == nil && u.Host != "" {
-			if _, hasAddr := attrs.Get("server.address"); !hasAddr {
-				putHostPort(attrs, u.Host)
-			}
-			if _, hasPort := attrs.Get("server.port"); !hasPort {
-				if port := defaultPort(u.Scheme); port != 0 {
-					attrs.PutInt("server.port", port)
-				}
-			}
+			putHostPortIfAbsent(attrs, u.Host)
+			urlScheme = u.Scheme
 		}
 	}
 	if host, method, ok := parseExternalName(nrName); ok {
-		putStrIfAbsent(attrs, "server.address", host)
+		putHostPortIfAbsent(attrs, host)
 		putStrIfAbsent(attrs, "http.request.method", method)
+	}
+	if urlScheme != "" {
+		if _, hasPort := attrs.Get("server.port"); !hasPort {
+			if port := defaultPort(urlScheme); port != 0 {
+				attrs.PutInt("server.port", port)
+			}
+		}
 	}
 	if method, ok := attrs.Get("http.request.method"); ok {
 		return method.Str()

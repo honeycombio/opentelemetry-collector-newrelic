@@ -234,7 +234,7 @@ total, minimum, and maximum, so durations become histograms with a single bucket
 | New Relic timeslice | Metric | Attributes |
 | --- | --- | --- |
 | `Datastore/statement/...`, and `Datastore/operation/...` with no statement | `db.client.operation.duration` | `db.system.name`, `db.collection.name`, `db.operation.name` |
-| `External/{host}/{library}/{method}` | `http.client.request.duration` | `server.address`, `http.request.method` |
+| `External/{host}/{library}/{method}` | `http.client.request.duration` | `server.address`, `server.port`, `http.request.method` |
 | `WebTransaction/...`, `OtherTransaction/...` | `newrelic.transaction.duration` | `newrelic.transaction.name`, `newrelic.transaction.type` |
 | `Errors/{transaction}` | `newrelic.transaction.errors` | `newrelic.transaction.name`, `newrelic.transaction.type` |
 | `Apdex/...` | `newrelic.apdex` | `newrelic.transaction.name`, `newrelic.apdex.zone`, `newrelic.apdex.threshold` |

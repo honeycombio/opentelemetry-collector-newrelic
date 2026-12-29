@@ -179,6 +179,29 @@ func putHostPort(attrs pcommon.Map, hostport string) {
 	}
 }
 
+// putHostPortIfAbsent sets server.address and server.port from hostport when not already present.
+// If server.address is already set to a different host, server.port is not populated from hostport.
+func putHostPortIfAbsent(attrs pcommon.Map, hostport string) {
+	host, portStr, err := net.SplitHostPort(hostport)
+	if err != nil {
+		if hostport != "" && hostport != unknownValue {
+			putStrIfAbsent(attrs, "server.address", hostport)
+		}
+		return
+	}
+	if host != "" && host != unknownValue {
+		putStrIfAbsent(attrs, "server.address", host)
+	}
+	if addr, ok := attrs.Get("server.address"); ok && !strings.EqualFold(addr.Str(), host) {
+		return
+	}
+	if _, hasPort := attrs.Get("server.port"); !hasPort {
+		if port, err := strconv.ParseInt(portStr, 10, 64); err == nil {
+			attrs.PutInt("server.port", port)
+		}
+	}
+}
+
 // intrinsicNames maps span intrinsics that have no semantic convention to names in the
 // newrelic namespace. Intrinsics not listed get a "newrelic." prefix.
 var intrinsicNames = map[string]string{

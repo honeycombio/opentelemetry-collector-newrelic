@@ -492,3 +492,69 @@ func TestSpanAttributesFromPHPAgent(t *testing.T) {
 	assert.Equal(t, "select orders", db.Name())
 	assert.NotContains(t, db.Attributes().AsRaw(), "server.address")
 }
+
+func TestHTTPClientSpanHostPort(t *testing.T) {
+	makeSpan := func(name string, agent map[string]any) map[string]any {
+		s := ptrace.NewSpan()
+		ok := convertSpan(s, []map[string]any{
+			{
+				"type":      "Span",
+				"traceId":   "ab",
+				"guid":      "cd",
+				"category":  "http",
+				"span.kind": "client",
+				"name":      name,
+			},
+			{},
+			agent,
+		})
+		require.True(t, ok)
+		return s.Attributes().AsRaw()
+	}
+
+	t.Run("external name with port and no url", func(t *testing.T) {
+		got := makeSpan("External/api.internal:8080/requests/GET", map[string]any{})
+		assert.Equal(t, "api.internal", got["server.address"])
+		assert.Equal(t, int64(8080), got["server.port"])
+	})
+
+	t.Run("external name without port and no url", func(t *testing.T) {
+		got := makeSpan("External/api.internal/requests/GET", map[string]any{})
+		assert.Equal(t, "api.internal", got["server.address"])
+		assert.NotContains(t, got, "server.port")
+	})
+
+	t.Run("url port used when server.address already set", func(t *testing.T) {
+		got := makeSpan("External/api.internal:8080/requests/GET", map[string]any{
+			"http.url":       "http://api.internal:8080/x",
+			"server.address": "api.internal",
+		})
+		assert.Equal(t, "api.internal", got["server.address"])
+		assert.Equal(t, int64(8080), got["server.port"])
+	})
+
+	t.Run("default port used when url has no explicit port", func(t *testing.T) {
+		got := makeSpan("External/api.internal/requests/GET", map[string]any{
+			"http.url":       "http://api.internal/x",
+			"server.address": "api.internal",
+		})
+		assert.Equal(t, "api.internal", got["server.address"])
+		assert.Equal(t, int64(80), got["server.port"])
+	})
+
+	t.Run("external name port used when url omits port", func(t *testing.T) {
+		got := makeSpan("External/api.internal:8080/requests/GET", map[string]any{
+			"http.url": "http://api.internal/x",
+		})
+		assert.Equal(t, "api.internal", got["server.address"])
+		assert.Equal(t, int64(8080), got["server.port"])
+	})
+
+	t.Run("mismatched external name host does not supply port for url host", func(t *testing.T) {
+		got := makeSpan("External/other.internal:8080/requests/GET", map[string]any{
+			"http.url": "http://api.internal/x",
+		})
+		assert.Equal(t, "api.internal", got["server.address"])
+		assert.Equal(t, int64(80), got["server.port"])
+	})
+}
